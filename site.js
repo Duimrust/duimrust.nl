@@ -246,22 +246,42 @@
   // Maillinks: niet elke computer heeft een mailprogramma ingesteld. Daarom kopiëren we het adres
   // ook, met een korte melding. De link opent daarnaast gewoon het mailprogramma, als dat er is.
   var kopieKlok = null;
+  function toonKopie(adres) {
+    var m = document.querySelector('.kopie-melding');
+    if (!m) {
+      m = document.createElement('div');
+      m.className = 'kopie-melding';
+      m.setAttribute('role', 'status');
+      document.body.appendChild(m);
+    }
+    m.textContent = 'E-mailadres gekopieerd: ' + adres;
+    requestAnimationFrame(function () { m.classList.add('zichtbaar'); });
+    clearTimeout(kopieKlok);
+    kopieKlok = setTimeout(function () { m.classList.remove('zichtbaar'); }, 3500);
+  }
+  // Oude manier, voor als de moderne niet mag (geen https, oudere browser).
+  function kopieerOud(tekst) {
+    var veld = document.createElement('textarea');
+    veld.value = tekst;
+    veld.setAttribute('readonly', '');
+    veld.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(veld);
+    veld.select();
+    var gelukt = false;
+    try { gelukt = document.execCommand('copy'); } catch (x) {}
+    document.body.removeChild(veld);
+    return gelukt;
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
-    if (!a || !navigator.clipboard || !window.isSecureContext) return;
+    if (!a) return;
     var adres = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
-    navigator.clipboard.writeText(adres).then(function () {
-      var m = document.querySelector('.kopie-melding');
-      if (!m) {
-        m = document.createElement('div');
-        m.className = 'kopie-melding';
-        m.setAttribute('role', 'status');
-        document.body.appendChild(m);
-      }
-      m.textContent = 'E-mailadres gekopieerd: ' + adres;
-      requestAnimationFrame(function () { m.classList.add('zichtbaar'); });
-      clearTimeout(kopieKlok);
-      kopieKlok = setTimeout(function () { m.classList.remove('zichtbaar'); }, 3500);
-    }).catch(function () {});
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(adres).then(function () { toonKopie(adres); }, function () {
+        if (kopieerOud(adres)) toonKopie(adres);
+      });
+    } else if (kopieerOud(adres)) {
+      toonKopie(adres);
+    }
   });
 })();
