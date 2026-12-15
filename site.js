@@ -245,7 +245,7 @@
 
   // Maillinks: niet elke computer heeft een mailprogramma ingesteld. Daarom kopiëren we het adres
   // ook, met een korte melding. De link opent daarnaast gewoon het mailprogramma, als dat er is.
-  var kopieKlok = null;
+  var kopieKlok = null, laatstGekopieerd = null;
   function toonKopie(adres) {
     var m = document.querySelector('.kopie-melding');
     if (!m) {
@@ -254,7 +254,11 @@
       m.setAttribute('role', 'status');
       document.body.appendChild(m);
     }
-    m.textContent = 'E-mailadres gekopieerd: ' + adres;
+    // Tweede klik: zeg dat het al gekopieerd is, en laat de melding opnieuw opspringen.
+    m.textContent = (adres === laatstGekopieerd ? 'Al gekopieerd: ' : 'E-mailadres gekopieerd: ') + adres;
+    laatstGekopieerd = adres;
+    m.classList.remove('zichtbaar');
+    void m.offsetWidth;
     requestAnimationFrame(function () { m.classList.add('zichtbaar'); });
     clearTimeout(kopieKlok);
     kopieKlok = setTimeout(function () { m.classList.remove('zichtbaar'); }, 3500);
