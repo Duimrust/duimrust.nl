@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duimrust – loop naar je puck</title>
+<meta name="description" content="Een puck en een gratis app die social media en andere apps blokkeert. Wil je toch even? Dan moet je ervoor opstaan. Zonder tracking.">
+<meta name="theme-color" content="#EDEFF3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Duimrust">
+<meta property="og:title" content="Duimrust – loop naar je puck">
+<meta property="og:description" content="Een puck en een gratis app die social media en andere apps blokkeert. Wil je toch even? Dan moet je ervoor opstaan.">
+<meta property="og:url" content="https://duimrust.nl/">
+<meta property="og:image" content="https://duimrust.nl/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wil je scrollen? Loop eerst naar je puck. Met het logo van Duimrust.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<style>
+@media (min-width: 900px) {
+  .hoe .binnen { display: block; }
+  .hoe .stappen { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
+  .hoe .stappen li { grid-template-columns: 1fr; border-top: 2px solid var(--ink); }
+  .hoe .stappen .groot-getal { grid-row: auto; }
+}
+</style>
+</head>
+<body>
+
+
+<a class="overslaan" href="#inhoud">Naar de inhoud</a>
+
+<header class="kop">
+  <div class="kop-binnen">
+    <a class="logo" href="index.html" aria-label="Duimrust, naar de homepagina">duimrust</a>
+    <span class="kop-meter js-kop-meter" aria-hidden="true"></span>
+    <nav aria-label="Hoofdmenu">
+      <a href="#hoe">Hoe het werkt</a>
+      <a href="open.html">Open boek</a>
+      <a href="#vragen">Vragen</a>
+    </nav>
+    <a class="knop klein" href="https://tally.so/r/7Xd876">Wachtlijst</a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+  <section class="held" aria-labelledby="kop-held">
+    <div class="binnen">
+      <div class="held-tekst">
+        <p class="meter"><b>0 m</b> Start. Je puck ligt 12 m verderop.</p>
+        <h1 id="kop-held">Wil je scrollen? <em>Loop</em> eerst naar je puck.</h1>
+        <p class="intro">Duimrust is een puck plus een gratis app. De app blokkeert de apps die jij kiest: social media, games of elke andere app. Wil je toch even? Dan loop je naar je puck en tik je er met je telefoon op. <strong>Meestal blijf je gewoon zitten.</strong></p>
+        <div class="held-actie">
+          <a class="knop" href="https://tally.so/r/7Xd876">Zet me op de wachtlijst</a>
+          <a class="link" href="#hoe">Zo werkt het <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="zekerheid">
+          <li>Eerste 50 pucks: dit voorjaar, voor Android</li>
+          <li>Eén mail, geen spam</li>
+          <li>Geen account, geen abonnement</li>
+        </ul>
+      </div>
+
+      <figure class="held-beeld">
+        <svg viewBox="0 0 480 470" role="img" aria-label="Een telefoon tikt op een grijze puck. Eerst staat het blokscherm van Duimrust open. Na een tik volgt de melding Pauze 15 minuten en ga je naar het startscherm, waar je Instagram opent. Na een tweede tik volgt de melding Weer geblokkeerd en staat het blokscherm er weer.">
+          <ellipse class="schaduw" cx="240" cy="428" rx="178" ry="30" fill="#172033" opacity=".1"/>
+          <g class="golven" fill="none" stroke="#E5703A" stroke-width="2.5">
+            <ellipse class="golf" cx="240" cy="372" rx="170" ry="50"/>
+            <ellipse class="golf twee" cx="240" cy="372" rx="170" ry="50"/>
+          </g>
+          <rect x="70" y="372" width="340" height="42" fill="#8C8E8D"/>
+          <ellipse cx="240" cy="414" rx="170" ry="50" fill="#8C8E8D"/>
+          <ellipse cx="240" cy="372" rx="170" ry="50" fill="#BFC1C0"/>
+          <ellipse cx="240" cy="374" rx="74" ry="20" fill="#A9ABAA"/>
+          <ellipse cx="240" cy="371" rx="66" ry="16" fill="#B3B5B4"/>
+          <g class="telefoon">
+            <g transform="rotate(-7 240 180)">
+              <rect x="166" y="22" width="148" height="296" rx="24" fill="#172033"/>
+              <clipPath id="app-scherm"><rect width="360" height="758" rx="48"/></clipPath>
+              <g class="app" transform="translate(173 29) scale(.37222)" clip-path="url(#app-scherm)" font-family="Roboto, 'SamsungOne', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">
+                <g class="scherm-thuis">
+                  <defs>
+                    <linearGradient id="behang" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#A3A19D"/><stop offset="1" stop-color="#CDAD97"/></linearGradient>
+                  </defs>
+                  <rect width="360" height="758" fill="url(#behang)"/>
+                  <path d="M0 250c80-60 170-40 230 10s110 40 130 20v110c-60 40-140 20-200-30S40 300 0 330z" fill="#fff" opacity=".18"/>
+                  <rect x="20" y="96" width="320" height="104" rx="26" fill="#fff" opacity=".22"/>
+                  <rect x="40" y="122" width="96" height="22" rx="6" fill="#fff" opacity=".9"/>
+                  <rect x="40" y="156" width="150" height="9" rx="4.5" fill="#fff" opacity=".7"/>
+                  <rect x="40" y="174" width="110" height="9" rx="4.5" fill="#fff" opacity=".55"/>
+                  <g>
+                    <rect x="26" y="392" width="56" height="56" rx="17" fill="#C9705B"/><rect x="110" y="392" width="56" height="56" rx="17" fill="#6F8FB3"/>
+                    <rect x="194" y="392" width="56" height="56" rx="17" fill="#7FA37A"/><rect x="278" y="392" width="56" height="56" rx="17" fill="#D8B45C"/>
+                    <rect x="26" y="482" width="56" height="56" rx="17" fill="#8E7DB3"/><rect x="110" y="482" width="56" height="56" rx="17" fill="#5E9E9A"/>
+                    <rect x="278" y="482" width="56" height="56" rx="17" fill="#B47A9C"/>
+                    <g fill="#fff" opacity=".85">
+                      <circle cx="54" cy="420" r="10"/><rect x="128" y="410" width="20" height="20" rx="5"/><circle cx="222" cy="420" r="10"/><rect x="296" y="410" width="20" height="20" rx="10"/>
+                      <rect x="44" y="510" width="20" height="20" rx="5"/><circle cx="138" cy="510" r="10"/><circle cx="306" cy="510" r="10"/>
+                    </g>
+                    <g fill="#fff" opacity=".75">
+                      <rect x="34" y="456" width="40" height="6" rx="3"/><rect x="118" y="456" width="40" height="6" rx="3"/><rect x="202" y="456" width="40" height="6" rx="3"/><rect x="286" y="456" width="40" height="6" rx="3"/>
+                      <rect x="34" y="546" width="40" height="6" rx="3"/><rect x="118" y="546" width="40" height="6" rx="3"/><rect x="202" y="546" width="40" height="6" rx="3"/><rect x="286" y="546" width="40" height="6" rx="3"/>
+                    </g>
+                    <g class="ig-icoon">
+                      <rect x="194" y="482" width="56" height="56" rx="17" fill="#E4DEE8"/>
+                      <rect x="208" y="497.75" width="28" height="24.5" rx="7" fill="none" stroke="#857C8E" stroke-width="3.1"/>
+                      <circle cx="222" cy="510" r="5.7" fill="none" stroke="#857C8E" stroke-width="3.1"/>
+                    </g>
+                  </g>
+                  <rect x="24" y="590" width="312" height="44" rx="22" fill="#fff" opacity=".28"/>
+                  <g>
+                    <rect x="26" y="664" width="56" height="56" rx="17" fill="#C4402B"/><rect x="110" y="664" width="56" height="56" rx="17" fill="#2F8553"/>
+                    <rect x="194" y="664" width="56" height="56" rx="17" fill="#EDEBE8"/><rect x="278" y="664" width="56" height="56" rx="17" fill="#3F74C4"/>
+                    <g fill="#fff" opacity=".9"><circle cx="54" cy="692" r="10"/><circle cx="138" cy="692" r="10"/><circle cx="222" cy="692" r="10" fill="#9A9A9A"/><rect x="296" y="682" width="20" height="20" rx="6"/></g>
+                  </g>
+                </g>
+
+                <g class="scherm-b">
+                  <rect width="360" height="758" fill="#0B0F13"/>
+                  <text x="16" y="90" text-anchor="start" font-size="23" font-weight="600" letter-spacing="-.3" fill="#F9F9F9">Instagram</text>
+                  <path d="M300 74c-3-4-10-3-10 3 0 5 10 11 10 11s10-6 10-11c0-6-7-7-10-3z" fill="none" stroke="#F9F9F9" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M326 72h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9l-6 5v-5h0a2 2 0 0 1-2-2v-10a3 3 0 0 1 3-3z" fill="none" stroke="#F9F9F9" stroke-width="2.2" stroke-linejoin="round"/>
+                  <g fill="#1C2126" stroke="#353B41" stroke-width="2.5">
+                    <circle cx="48" cy="140" r="30"/><circle cx="124" cy="140" r="30"/><circle cx="200" cy="140" r="30"/><circle cx="276" cy="140" r="30"/><circle cx="352" cy="140" r="30"/>
+                  </g>
+                  <g fill="#2A3036">
+                    <rect x="28" y="180" width="40" height="7" rx="3.5"/><rect x="104" y="180" width="40" height="7" rx="3.5"/><rect x="180" y="180" width="40" height="7" rx="3.5"/><rect x="256" y="180" width="40" height="7" rx="3.5"/>
+                  </g>
+                  <rect y="204" width="360" height="1" fill="#1F252B"/>
+                  <circle cx="34" cy="232" r="16" fill="#2A3036"/>
+                  <rect x="60" y="226" width="110" height="11" rx="5.5" fill="#30363C"/>
+                  <circle cx="330" cy="232" r="2" fill="#A8A8A8"/><circle cx="338" cy="232" r="2" fill="#A8A8A8"/><circle cx="322" cy="232" r="2" fill="#A8A8A8"/>
+                  <defs>
+                    <linearGradient id="foto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE3EA"/><stop offset="1" stop-color="#EFE6DA"/></linearGradient>
+                  </defs>
+                  <rect y="258" width="360" height="360" fill="url(#foto)"/>
+                  <circle cx="262" cy="350" r="34" fill="#F6EBDD"/>
+                  <path d="M0 560l90-90 70 60 60-50 140 110v38H0z" fill="#D5CEC4"/>
+                  <path d="M0 590l120-70 110 60 130-40v78H0z" fill="#C9C1B6"/>
+                  <g fill="none" stroke="#F9F9F9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M28 640c-3-4-10-3-10 3 0 5 10 11 10 11s10-6 10-11c0-6-7-7-10-3z"/>
+                    <path d="M70 653a10 10 0 1 1 4-3l2 6z"/>
+                    <path d="M98 636l22 0-11 20-2-9z"/>
+                    <path d="M334 634h12v22l-6-5-6 5z"/>
+                  </g>
+                  <rect x="16" y="672" width="190" height="9" rx="4.5" fill="#2A3036"/>
+                  <rect x="16" y="690" width="270" height="9" rx="4.5" fill="#22282E"/>
+                </g>
+
+                <g class="scherm-a">
+                  <rect width="360" height="758" fill="#0E0E0D"/>
+                  <rect x="148" y="150" width="64" height="64" rx="16" fill="#E4DEE8"/>
+                  <rect x="164" y="168" width="32" height="28" rx="8" fill="none" stroke="#857C8E" stroke-width="3.5"/>
+                  <circle cx="180" cy="182" r="6.5" fill="none" stroke="#857C8E" stroke-width="3.5"/>
+                  <text x="180" y="257" font-size="26" font-weight="600" letter-spacing="-.4" fill="#F3F1EE">Instagram is geblokkeerd</text>
+                  <text x="180" y="288" font-size="16" fill="#A09B95">Tik je puck voor 15 min pauze.</text>
+                  <circle cx="180" cy="408" r="66" fill="#2B2927"/>
+                  <circle cx="180" cy="408" r="66" fill="none" stroke="#EA7A50" stroke-width="4.6"/>
+                  <circle cx="180" cy="408" r="22.4" fill="#EA7A50" fill-opacity=".18"/>
+                  <circle cx="180" cy="408" r="22.4" fill="none" stroke="#EA7A50" stroke-width="3.3"/>
+                  <rect x="24" y="627" width="312" height="52" rx="26" fill="#EA7A50"/>
+                  <text x="180" y="658.5" font-size="16" font-weight="500" fill="#fff">Naar startscherm</text>
+                  <text x="180" y="708" font-size="15" fill="#A09B95">Noodknop · nog 3 deze maand</text>
+                </g>
+
+                <text x="40" y="40" text-anchor="start" font-size="14" font-weight="500" fill="#F2F0EC">23:40</text>
+                <rect x="300" y="29" width="22" height="12" rx="3" fill="none" stroke="#F2F0EC" stroke-width="1.6"/>
+                <rect x="302.5" y="31.5" width="13" height="7" rx="1.2" fill="#F2F0EC"/>
+                <rect x="323" y="33" width="2" height="4" rx="1" fill="#F2F0EC"/>
+
+                <g class="toast-pauze">
+                  <rect x="99" y="611" width="162" height="44" rx="22" fill="#000" opacity=".25" transform="translate(0 2)"/>
+                  <rect x="99" y="611" width="162" height="44" rx="22" fill="#4A2A1F" fill-opacity=".88"/>
+                  <rect x="119" y="621.5" width="23" height="23" rx="7" fill="#CF5D37"/>
+                  <circle cx="130.5" cy="633" r="5" fill="none" stroke="#fff" stroke-width="4.6"/>
+                  <text x="151" y="638.5" text-anchor="start" font-size="15" textLength="89" fill="#F5F5F5">Pauze · 15 min</text>
+                </g>
+                <g class="toast">
+                  <rect x="85.5" y="611" width="189" height="44" rx="22" fill="#000" opacity=".25" transform="translate(0 2)"/>
+                  <rect x="85.5" y="611" width="189" height="44" rx="22" fill="#4A2A1F" fill-opacity=".88"/>
+                  <rect x="105.5" y="621.5" width="23" height="23" rx="7" fill="#CF5D37"/>
+                  <circle cx="117" cy="633" r="5" fill="none" stroke="#fff" stroke-width="4.6"/>
+                  <text x="137.5" y="638.5" text-anchor="start" font-size="15" textLength="116" fill="#F5F5F5">Weer geblokkeerd</text>
+                </g>
+                <rect x="117" y="747" width="126" height="4" rx="2" fill="#fff" opacity=".38"/>
+              </g>
+              <rect x="222" y="38" width="36" height="9" rx="4.5" fill="#172033"/>
+            </g>
+          </g>
+        </svg>
+        <figcaption class="probeer js-probeer" hidden>Probeer het: tik op de puck.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="herkenbaar route eerste" aria-labelledby="kop-herkenbaar">
+    <div class="binnen">
+      <div class="op">
+        <p class="meter"><b>2 m</b> Herkenbaar?</p>
+        <h2 class="kop2" id="kop-herkenbaar">Wilskracht verliest. Een drempel niet.</h2>
+        <p class="lead">Apps zijn gemaakt om je vast te houden. Een timer klik je weg. <strong>Opstaan doe je niet zomaar.</strong> Daarom ligt je puck ergens anders, en moet je ervoor lopen.</p>
+      </div>
+      <ol class="tijdlijn op" aria-label="Zo voelt de drempel">
+        <li><span class="tijd">23:40</span><p>Je ligt in bed. Je duim gaat naar Instagram.</p></li>
+        <li><span class="tijd">23:40</span><p>Geblokkeerd. Voor een pauze moet je naar je puck in de keuken.</p></li>
+        <li><span class="tijd">23:41</span><p>Je blijft liggen. Telefoon weg. Slapen.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="zin-band route" aria-label="Het idee">
+    <div class="binnen op">
+      <p class="zin">Een paar stappen. Meer niet.</p>
+      <p>Onderweg bedenk je of je het echt wilt. Meestal wil je het dan niet meer.</p>
+    </div>
+  </section>
+
+  <section id="hoe" class="hoe route" aria-labelledby="kop-hoe">
+    <div class="binnen">
+      <div class="koppen op">
+        <p class="meter"><b>4 m</b> Zo werkt het</p>
+        <h2 class="kop2" id="kop-hoe">Eén keer instellen. Klaar.</h2>
+      </div>
+      <ol class="stappen op">
+        <li>
+          <span class="groot-getal" aria-hidden="true">1</span>
+          <h3>Kies je apps</h3>
+          <p>Elke app kan: TikTok, Instagram en YouTube, maar ook games of nieuws. Vanaf nu zijn ze geblokkeerd, ook als Duimrust zelf niet openstaat.</p>
+        </li>
+        <li>
+          <span class="groot-getal" aria-hidden="true">2</span>
+          <h3>Leg je puck ver weg</h3>
+          <p>In de keuken, de gang of een andere kamer. Niet naast je bed. Hoe verder, hoe beter.</p>
+        </li>
+        <li>
+          <span class="groot-getal" aria-hidden="true">3</span>
+          <h3>Tik voor een pauze</h3>
+          <p>Je pauze duurt 5, 15 of 30 minuten, dat stel je zelf in. Daarna blokkeert alles vanzelf weer. Eerder klaar? Tik nog een keer.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="open" class="donker route" aria-labelledby="kop-open">
+    <div class="binnen">
+      <div class="op">
+        <p class="meter"><b>7 m</b> Open boek</p>
+        <h2 class="kop2" id="kop-open">Niets te verbergen. Kijk maar.</h2>
+        <p class="lead">Dit soort pucks kosten in de winkel al gauw €&nbsp;50, soms met een abonnement erbij. Hoe die prijs is opgebouwd, zie je meestal niet. <strong>Bij Duimrust zie je alles:</strong> wat het kost, wat de app doet en wat ik eraan verdien.</p>
+      </div>
+
+      <div class="open-raster">
+        <div class="open-deel op">
+          <h3>De prijs</h3>
+          <p>Elke cent, op een bon. Wat overblijft na de kosten, is voor mijn tijd.</p>
+          <div class="bon" role="group" aria-label="Opbouw van de prijs">
+            <p class="bon-kop">Duimrust</p>
+            <p class="bon-sub">Drop 1 · 1 puck · schatting</p>
+            <table>
+              <caption class="sr">Opbouw van de prijs van één puck</caption>
+              <tbody>
+                <tr><th scope="row">Puck (filament)</th><td>€&nbsp;0,25</td></tr>
+                <tr><th scope="row">NFC-tag</th><td>€&nbsp;0,25</td></tr>
+                <tr><th scope="row">Verpakking</th><td>€&nbsp;0,50</td></tr>
+                <tr><th scope="row">Porto</th><td>€&nbsp;3,74</td></tr>
+                <tr><th scope="row">Betaalkosten</th><td>€&nbsp;0,29</td></tr>
+                <tr class="mij"><th scope="row">Voor mij</th><td>€&nbsp;9,92</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Jij betaalt</th><td>€&nbsp;14,95</td></tr></tfoot>
+            </table>
+          </div>
+          <p class="klein" style="margin-top:36px">Bij 2 pucks betaal je €&nbsp;19,95 en is €&nbsp;14,42 voor mij. <a class="link" href="open.html#prijs">Bekijk beide naast elkaar <span aria-hidden="true">→</span></a></p>
+        </div>
+
+        <div class="open-deel op">
+          <h3>Je data</h3>
+          <div class="nul">
+            <span class="groot-getal" aria-hidden="true">0</span>
+            <p>Zoveel gegevens stuurt de app naar internet. Dat kan hij niet eens: hij heeft geen internettoegang.</p>
+          </div>
+          <p>Geen account, geen trackers, geen reclame. Je apps en je puck blijven op je telefoon.</p>
+        </div>
+
+        <div class="open-deel op">
+          <h3>De code</h3>
+          <p>Elke Android-app moet vooraf zeggen wat hij mag. Bij Duimrust is dat dit:</p>
+          <figure class="code">
+<pre><code><span class="c">&lt;!-- AndroidManifest.xml --&gt;</span>
+&lt;uses-permission android:name=
+  "android.permission.<b>NFC</b>" /&gt;
+&lt;uses-permission android:name=
+  "android.permission.<b>VIBRATE</b>" /&gt;
+
+<span class="c">&lt;!-- geen INTERNET --&gt;</span></code></pre>
+            <figcaption>NFC: om je puck te lezen. Trillen: zodat je een tik voelt. Internet: staat er niet in.</figcaption>
+          </figure>
+          <p class="klein" style="margin-top:14px">De volledige code zet ik uiterlijk bij de eerste drop openbaar op GitHub.</p>
+        </div>
+      </div>
+
+      <div class="stop op">
+        <h3>En als ik ooit stop?</h3>
+        <p>Dan blijft de app gewoon werken. De code komt openbaar online, dus iedereen kan ermee verder. En het domein blijft van mij, zodat de link op je puck nooit naar een vreemde site gaat.</p>
+        <a class="link" href="open.html">Lees het hele open boek <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="eerlijk" class="route" aria-labelledby="kop-eerlijk">
+    <div class="binnen">
+      <div class="op">
+        <p class="meter"><b>9 m</b> Eerlijk is eerlijk</p>
+        <h2 class="kop2" id="kop-eerlijk">Een drempel. Geen slot.</h2>
+        <p class="lead">Wie echt wil, komt er altijd omheen. Dat is bewust zo. Duimrust werkt omdat je even moet nadenken, niet omdat je vastzit.</p>
+      </div>
+      <div class="wel-niet op">
+        <div class="wel">
+          <h3>Wat het wel doet</h3>
+          <ul>
+            <li><strong>Altijd geblokkeerd.</strong> Ook als de app niet open is, en na een herstart van je telefoon.</li>
+            <li><strong>Pauze met een tik:</strong> 5, 15 of 30 minuten. Daarna blokkeert alles weer.</li>
+            <li><strong>Noodknop:</strong> 3 keer per maand, na 5 minuten wachten.</li>
+            <li><strong>Meer pucks:</strong> tot 3, bijvoorbeeld één thuis en één op je werk of school.</li>
+            <li><strong>Eigen tag:</strong> geen puck van mij nodig. De app werkt ook met je eigen NFC-tag.</li>
+            <li><strong>Niet te verwijderen:</strong> Duimrust zelf, tijdens de blokkering. Andere apps wel.</li>
+            <li><strong>Widget en tegel:</strong> op je startscherm of in je snelle instellingen zie je meteen hoe lang je pauze nog duurt.</li>
+          </ul>
+        </div>
+        <div class="niet">
+          <h3>Wat het niet doet</h3>
+          <ul>
+            <li><strong>Geen slot.</strong> Zet je Duimrust uit bij Toegankelijkheid in je instellingen, dan stopt het.</li>
+            <li><strong>Alleen Android.</strong> iPhone komt later.</li>
+            <li><strong>Geen ouderlijk toezicht.</strong> Het is voor jezelf.</li>
+            <li><strong>Geen statistieken.</strong> Geen schermtijd-overzicht en geen reeksen. Alleen de blokkering.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vragen" class="route" aria-labelledby="kop-vragen">
+    <div class="binnen vragen-wrap">
+      <div class="koppen op">
+        <p class="meter"><b>11 m</b> Vragen</p>
+        <h2 class="kop2" id="kop-vragen">Nog twijfels?</h2>
+        <p class="stil">Staat je vraag er niet bij? Mail me: <a href="mailto:hoi@duimrust.nl">hoi@duimrust.nl</a>. Ik reageer binnen 3 werkdagen.</p>
+      </div>
+      <div class="vragen op">
+        <details>
+          <summary>Werkt het op mijn telefoon?</summary>
+          <div><p>Op bijna elke Android-telefoon met NFC en Android 8 of nieuwer. Weet je niet of je NFC hebt? Zoek bij Instellingen op "NFC". Zie je het? Dan zou het moeten werken. iPhone komt later.</p></div>
+        </details>
+        <details>
+          <summary>Waar leg ik de puck neer?</summary>
+          <div><p>Ergens waar je even voor moet lopen: de keuken, de gang of een andere kamer. Niet naast je bed of op je bureau. Dan is de drempel te klein.</p></div>
+        </details>
+        <details>
+          <summary>Wat als ik een app echt even nodig heb?</summary>
+          <div><p>Dan loop je naar je puck. Ben je niet thuis? Gebruik de noodknop: 3 keer per maand. Je wacht 5 minuten, daarna heb je pauze. Vaak is de zin dan al weg.</p></div>
+        </details>
+        <details>
+          <summary>Is een 3D-geprinte puck wel stevig?</summary>
+          <div><p>Ja. Ik print hem dik en stevig, zodat hij tegen een stootje kan. Elke puck test ik voordat hij op de post gaat: ziet hij er goed uit en leest een telefoon hem? Gaat hij toch stuk door een fout van mij? Dan krijg je een nieuwe.</p></div>
+        </details>
+        <details>
+          <summary>Mijn puck is kwijt. Wat nu?</summary>
+          <div><p>Heb je een tweede puck gekoppeld? Gebruik die. Anders: gebruik de noodknop. In die pauze koppel je een nieuwe puck of je eigen NFC-tag. Een losse puck bestel je in een volgende drop.</p></div>
+        </details>
+        <details>
+          <summary>Kan ik ook mijn eigen NFC-tag gebruiken?</summary>
+          <div><p>Ja. De app is gratis en werkt met elke NFC-tag van het type NTAG213, 215 of 216, als sticker of als kaartje. Je koppelt hem in de app, en de app zet er zelf de juiste opdracht op.</p></div>
+        </details>
+        <details>
+          <summary>Kan ik eromheen?</summary>
+          <div><p>Ja. Zet Duimrust uit bij Toegankelijkheid in je instellingen. Duimrust verwijderen kan niet tijdens de blokkering, wel in een pauze. Wil je dat anders? Zet in een pauze "Duimrust verwijderen tegenhouden" uit.</p></div>
+        </details>
+        <details>
+          <summary>Leest Duimrust mee op mijn scherm?</summary>
+          <div><p>Nee. De app kijkt alleen welke app er open is. Eén uitzondering: opent het verwijdervenster van Android, dan kijkt Duimrust alleen of het over Duimrust gaat. Ja of nee, meer niet. Er wordt niets opgeslagen of verstuurd.</p></div>
+        </details>
+        <details>
+          <summary>Waarom zo goedkoop?</summary>
+          <div><p>Omdat een puck gewoon een stukje plastic is met een simpele NFC-tag erin. Daar hoef je geen €&nbsp;50 voor te betalen. Je betaalt wat hij kost, plus ongeveer €&nbsp;10 voor mijn tijd. Neem je er twee, dan betaal je €&nbsp;19,95 samen. Ik wil zoveel mogelijk mensen helpen minder te scrollen, en dan mag de prijs geen drempel zijn. Alles staat in het <a href="open.html">open boek</a>.</p></div>
+        </details>
+        <details>
+          <summary>Is dit met AI gemaakt?</summary>
+          <div><p>Deels. Ik bouw de app en deze site zelf, met hulp van AI. Dat scheelt me veel tijd, en daardoor blijft de puck betaalbaar. Maar ik bepaal wat er komt, en ik test alles zelf op mijn eigen telefoon. De code zet ik openbaar online, zodat iedereen kan nakijken wat de app doet. <a href="open.html#ai">Meer in het open boek</a>.</p></div>
+        </details>
+        <details>
+          <summary>Kan ik hem terugsturen?</summary>
+          <div><p>Ja, binnen 14 dagen, zonder reden. Je krijgt het hele bedrag terug, ook de verzendkosten. Alleen het terugsturen betaal je zelf.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="bestellen" class="route eind" aria-labelledby="kop-bestellen">
+    <div class="binnen">
+      <p class="meter op"><b>12 m</b> Je bent er. Hier ligt je puck.</p>
+
+      <div class="drop op">
+        <div class="drop-beeld">
+          <span class="drop-nummer">Drop 1 · Android</span>
+          <svg viewBox="0 0 300 170" aria-hidden="true">
+            <ellipse cx="150" cy="150" rx="128" ry="18" fill="#172033" opacity=".1"/>
+            <g fill="none" stroke="#E5703A" stroke-width="2">
+              <ellipse class="drop-golf" cx="150" cy="80" rx="120" ry="36"/>
+              <ellipse class="drop-golf twee" cx="150" cy="80" rx="120" ry="36"/>
+              <ellipse class="drop-golf drie" cx="150" cy="80" rx="120" ry="36"/>
+            </g>
+            <g class="drop-puck">
+              <rect x="30" y="80" width="240" height="34" fill="#8C8E8D"/>
+              <ellipse cx="150" cy="114" rx="120" ry="36" fill="#8C8E8D"/>
+              <ellipse cx="150" cy="80" rx="120" ry="36" fill="#BFC1C0"/>
+              <ellipse cx="150" cy="82" rx="52" ry="14" fill="#A9ABAA"/>
+              <ellipse cx="150" cy="80" rx="46" ry="11" fill="#B3B5B4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="drop-inhoud">
+          <h2 id="kop-bestellen">De eerste 50 pucks komen dit voorjaar.</h2>
+          <p class="ondertitel">50 pucks, voor Android-telefoons met NFC. Ik print en controleer ze allemaal zelf. Zet je op de lijst, dan hoor je het als eerste. Eén mail, meer niet.</p>
+
+          <p class="prijs-uitleg" style="margin:0 0 4px">Verwachte prijs</p>
+          <p class="prijs-groot"><b>€&nbsp;14,95</b> <span class="anker">In de winkel al gauw €&nbsp;50</span></p>
+          <p class="prijs-duo"><strong>2 voor €&nbsp;19,95.</strong> Eén thuis en één op je werk of school.</p>
+          <p class="prijs-uitleg">Inclusief verzending in Nederland. Geen abonnement.</p>
+
+          <dl class="feiten">
+            <div><dt>Je krijgt</dt><dd>1 of 2 pucks, elk met een NFC-tag erin. De app is gratis.</dd></div>
+            <div><dt>Kwaliteit</dt><dd>Stevig en dik geprint in matte PLA, kleur asgrijs. Ik controleer elke puck voordat hij op de post gaat.</dd></div>
+            <div><dt>Verzending</dt><dd>Als brievenbuspakje, in Nederland inbegrepen</dd></div>
+            <div><dt>Bedenktijd</dt><dd>14 dagen, zonder reden</dd></div>
+          </dl>
+          <div>
+            <a class="knop breed" href="https://tally.so/r/7Xd876">Zet me op de wachtlijst</a>
+            <p class="betalen">Alleen je e-mailadres en welke telefoon je hebt. Je krijgt één mail als de pucks te koop zijn.<br>Daarna wis ik de lijst. Meer in de <a href="privacy.html">privacyverklaring</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="iphone op">
+        <h3>Heb je een iPhone?</h3>
+        <p>De app komt later. Zet je op de lijst, dan krijg je één mail zodra hij er is.</p>
+        <p><a class="link" href="https://tally.so/r/7Xd876">Naar de wachtlijst <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="voet">
+  <div class="voet-binnen">
+    <div class="voet-merk">
+      <p class="logo">duimrust</p>
+      <p>Vraag of idee? Mail me: <a href="mailto:hoi@duimrust.nl">hoi@duimrust.nl</a>. Ik reageer binnen 3 werkdagen.</p>
+    </div>
+    <div>
+      <h2>Duimrust</h2>
+      <ul>
+        <li><a href="index.html#hoe">Hoe het werkt</a></li>
+        <li><a href="open.html">Open boek</a></li>
+        <li><a href="index.html#vragen">Vragen</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Regels</h2>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="voet-noot"><span>Geen cookies. Geen trackers.</span><span>De code komt uiterlijk bij de eerste drop online.</span></p>
+  <p class="woordmerk" aria-hidden="true">duimrust</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

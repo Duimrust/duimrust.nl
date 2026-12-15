@@ -1,0 +1,267 @@
+/* Duimrust – het beetje JavaScript dat de site gebruikt.
+   Zonder JavaScript werkt alles ook, alleen zonder teller en zonder infaden. */
+(function () {
+  var html = document.documentElement;
+  var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Kop krijgt een lijntje zodra je scrolt.
+  var kop = document.querySelector('.kop');
+  function scrol() { if (kop) kop.classList.toggle('gescrold', window.scrollY > 8); }
+  window.addEventListener('scroll', scrol, { passive: true });
+  scrol();
+
+  // Logo: op andere pagina's gewoon naar de homepagina. Op de homepagina zelf niet herladen,
+  // maar soepel terug naar boven (net als tikken op de statusbalk van je telefoon).
+  var logo = document.querySelector('.kop .logo');
+  if (logo && document.querySelector('.held')) {
+    logo.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; // nieuw tabblad blijft werken
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: rustig ? 'auto' : 'smooth' });
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    });
+  }
+
+  // EÉN REGEL VOOR ALLES WAT BEWEEGT (infaden, lijstjes, bon, meters, aankomst bij 12 m):
+  // een animatie speelt pas opnieuw als het blok helemaal onder je scherm is verdwenen,
+  // dus als je echt bent teruggescrold. Een beetje heen en weer scrollen speelt niets opnieuw af.
+  // Wat boven je scherm verdwijnt, blijft gewoon staan.
+  var resetKijker = 'IntersectionObserver' in window && new IntersectionObserver(function (items) {
+    items.forEach(function (i) {
+      var onder = i.rootBounds ? i.rootBounds.bottom : window.innerHeight;
+      if (!i.isIntersecting && i.boundingClientRect.top >= onder - 1 && i.target._opnieuw) {
+        i.target._opnieuw.forEach(function (fn) { fn(); });
+      }
+    });
+  });
+  function opnieuw(el, fn) {
+    if (!resetKijker || !el) return;
+    (el._opnieuw = el._opnieuw || []).push(fn);
+    resetKijker.observe(el);
+  }
+
+  // Trillen (alleen Android/Chrome). Pas na een eerste tik op de pagina; anders weigert de browser het toch.
+  // Hooguit één keer per 3 seconden, zodat snel op en neer scrollen geen trilfeest wordt.
+  var laatsteTril = 0;
+  function tril(patroon) {
+    if (rustig || !navigator.vibrate) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    var nu = Date.now();
+    if (nu - laatsteTril < 1500) return;
+    laatsteTril = nu;
+    try { navigator.vibrate(patroon); } catch (e) {}
+  }
+
+  // Zelf proberen: tik op de puck bovenaan. Precies zoals de app:
+  // - Tik 1 (blokscherm open): het blokscherm sluit, je bent terug in Instagram, met de melding "Pauze · 15 min" (2 s).
+  // - Tik 2 (tijdens de pauze): melding "Weer geblokkeerd" (2 s) en het blokscherm komt meteen terug.
+  var beeld = document.querySelector('.held-beeld');
+  var held = beeld && beeld.querySelector('svg');
+  if (held && held.querySelector('.scherm-a')) {
+    var hint = beeld.querySelector('.js-probeer');
+    var toastKlok = null, igKlok = null, igKlok2 = null;
+    if (hint) hint.hidden = false;
+    held.classList.add('speelbaar');
+    held.setAttribute('role', 'button');
+    held.setAttribute('tabindex', '0');
+    held.setAttribute('aria-pressed', 'false');
+    held.setAttribute('aria-label', 'Probeer het: tik op de puck voor een pauze. Nog een keer tikken blokkeert alles weer.');
+    var laatsteTik = 0;
+    function tik() {
+      // Net als in de app (TikRem): een nieuwe tik telt pas na 1,5 seconde.
+      var nuTik = Date.now();
+      if (nuTik - laatsteTik < 1500) return;
+      laatsteTik = nuTik;
+      // De demo staat stil op het blokscherm; pas een tik op de puck zet hem in gang.
+      var pauze = !beeld.classList.contains('pauze');
+      beeld.classList.add('zelf');
+      beeld.classList.toggle('pauze', pauze);
+      // Pauze: het blokscherm krimpt weg naar het startscherm, daarna open je Instagram.
+      // Weer blokkeren: Instagram krimpt weg en het blokscherm staat er meteen weer.
+      clearTimeout(igKlok); clearTimeout(igKlok2);
+      beeld.classList.remove('ig-tik');
+      if (pauze) {
+        igKlok = setTimeout(function () { beeld.classList.add('ig-tik'); }, 900);
+        igKlok2 = setTimeout(function () { beeld.classList.remove('ig-tik'); beeld.classList.add('ig-open'); }, 1050);
+      } else {
+        beeld.classList.remove('ig-open');
+      }
+      beeld.classList.remove('tikt'); void beeld.offsetWidth; beeld.classList.add('tikt');
+      held.setAttribute('aria-pressed', String(pauze));
+      clearTimeout(toastKlok);
+      var soort = pauze ? 'toont-pauze' : 'toont-toast';
+      beeld.classList.remove('toont-pauze', 'toont-toast');
+      beeld.classList.add(soort);
+      toastKlok = setTimeout(function () { beeld.classList.remove(soort); }, 2000);
+      tril(pauze ? [70] : [60, 110, 60]); // dezelfde trillingen als de app (Geluid.kt: OPEN en DICHT)
+    }
+    held.addEventListener('click', tik);
+    // Focusrand alleen voor toetsenbord: niet bij klikken of tikken.
+    var metTab = false;
+    document.addEventListener('keydown', function (e) { if (e.key === 'Tab') metTab = true; });
+    document.addEventListener('pointerdown', function () { metTab = false; });
+    held.addEventListener('focus', function () { held.classList.toggle('toets', metTab); });
+    held.addEventListener('blur', function () { held.classList.remove('toets'); });
+    held.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tik(); }
+    });
+  }
+
+  // Rustig infaden van blokken (één beweging, uit bij "minder beweging").
+  var blokken = document.querySelectorAll('.op');
+  if ('IntersectionObserver' in window && !rustig && blokken.length) {
+    html.classList.add('js');
+    // Lijstjes (stappen, tijdlijn, vragen, wel/niet) komen één voor één binnen.
+    document.querySelectorAll('.stappen.op, .tijdlijn.op, .vragen.op, .wel-niet.op').forEach(function (rij) {
+      rij.classList.add('rij');
+      [].forEach.call(rij.children, function (kind, i) { kind.style.setProperty('--i', i); });
+    });
+    var kijker = new IntersectionObserver(function (items) {
+      items.forEach(function (i) { if (i.isIntersecting) i.target.classList.add('zien'); });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    blokken.forEach(function (b) {
+      kijker.observe(b);
+      opnieuw(b, function () { b.classList.remove('zien'); });
+    });
+
+    // De bon print opnieuw volgens dezelfde regel. We kijken naar het blok eromheen,
+    // want de bon zelf staat tijdens het printen nog "in de sleuf".
+    document.querySelectorAll('.bon').forEach(function (bon) {
+      new IntersectionObserver(function (items) {
+        items.forEach(function (i) { if (i.intersectionRatio >= 0.3) bon.classList.add('print'); });
+      }, { threshold: [0, 0.3] }).observe(bon.parentElement);
+      opnieuw(bon.parentElement, function () { bon.classList.remove('print'); });
+    });
+  }
+
+  // De wandeling: de lijn kleurt mee, de meters lichten op,
+  // en de achtergrond wordt per meter iets warmer. Alleen op de homepagina.
+  var lijnen = [].slice.call(document.querySelectorAll('.route .binnen'));
+  var meters = [].slice.call(document.querySelectorAll('.route .meter'));
+  if (lijnen.length && meters.length) {
+    html.classList.add('loopt');
+    var kopMeter = document.querySelector('.js-kop-meter');
+    var themaKleur = document.querySelector('meta[name="theme-color"]');
+    var huidig = 0, gepland = false;
+    // Aankomst bij je puck (de afbeelding in de bestelkaart): golven, opwippen en een zachte golf in
+    // je hand. Speelt als de puck voor de helft in beeld komt. Opnieuw volgens de vaste regel: pas als
+    // de puck helemaal onder je scherm is geweest. Op een telefoon is dat ongeveer één scherm terug.
+    var drop = document.querySelector('.drop');
+    var dropBeeld = drop && drop.querySelector('.drop-beeld');
+    if (dropBeeld && 'IntersectionObserver' in window) {
+      var klaar = true;
+      new IntersectionObserver(function (items) {
+        items.forEach(function (i) {
+          if (klaar && i.intersectionRatio >= 0.5) {
+            klaar = false;
+            drop.classList.add('aangekomen');
+            tril([6, 50, 10, 50, 16, 50, 10, 50, 6]);
+          }
+        });
+      }, { threshold: [0, 0.5] }).observe(dropBeeld);
+      opnieuw(dropBeeld, function () { klaar = true; drop.classList.remove('aangekomen'); });
+    }
+    // Het getal zelf blijft staan: optellen liet het even terugspringen (7 → 5 → 6 → 7).
+    meters.forEach(function (m) {
+      m.dataset.m = parseInt(m.querySelector('b').textContent, 10) || 0;
+    });
+
+    // Vaste schermhoogte: op een telefoon schuift de adresbalk in en uit, en dan verandert
+    // innerHeight steeds een beetje. Daardoor sprong de lijn soms terug. Alleen bij een echte
+    // verandering (draaien, ander venster) rekenen we de hoogte opnieuw uit.
+    var hoogte = window.innerHeight, breedte = window.innerWidth;
+    var TERUG = 80; // zo ver (px) moet je terugscrollen voordat een meter weer "uit" gaat
+
+    function teken() {
+      gepland = false;
+      var jij = hoogte * 0.6; // hier "loop" jij op het scherm
+      lijnen.forEach(function (l) {
+        var r = l.getBoundingClientRect();
+        l.style.setProperty('--vol', Math.round(Math.max(0, Math.min(r.height, jij - r.top))) + 'px');
+      });
+      var nu = 0;
+      meters.forEach(function (m) {
+        var top = m.getBoundingClientRect().top;
+        var waarde = +m.dataset.m;
+        if (top > hoogte) m.classList.remove('bereikt'); // helemaal onder het scherm: mag weer oplichten
+        // Vooruit: zodra de meter de lijn passeert. Terug: pas als hij duidelijk weer onder de lijn staat.
+        var voorbij = waarde <= huidig ? top < jij + TERUG : top + 8 < jij;
+        if (voorbij) {
+          nu = waarde;
+          if (!m.classList.contains('bereikt')) m.classList.add('bereikt');
+        }
+      });
+      if (nu !== huidig) {
+        var richting = nu > huidig ? 'vooruit' : 'achteruit';
+        huidig = nu;
+        html.setAttribute('data-m', String(nu));
+        if (kopMeter) {
+          kopMeter.textContent = nu ? nu + ' m' : '';
+          kopMeter.classList.remove('vooruit', 'achteruit');
+          void kopMeter.offsetWidth; // animatie opnieuw starten
+          kopMeter.classList.add(richting);
+        }
+        if (themaKleur) setTimeout(function () { themaKleur.content = getComputedStyle(html).getPropertyValue('--bg').trim(); }, 0);
+      }
+    }
+    function plan() { if (!gepland) { gepland = true; requestAnimationFrame(teken); } }
+    window.addEventListener('scroll', plan, { passive: true });
+    window.addEventListener('resize', function () {
+      // Alleen opnieuw meten als de breedte verandert of de hoogte flink (draaien), niet bij de adresbalk.
+      if (window.innerWidth !== breedte || Math.abs(window.innerHeight - hoogte) > 150) {
+        breedte = window.innerWidth; hoogte = window.innerHeight;
+      }
+      plan();
+    });
+    teken();
+  }
+
+  // Teller van de drop. Leest drop.json: alleen verkocht/totaal, geen bezoekersdata.
+  // Pas zichtbaar vanaf 20% verkocht: een bijna lege teller werkt tegen je.
+  if (document.querySelector('.js-teller, .js-bestel')) {
+    fetch('drop.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var deel = d.verkocht / d.totaal;
+        var op = d.verkocht >= d.totaal || d.open === false;
+        if (deel >= 0.2 || op) {
+          document.querySelectorAll('.js-teller').forEach(function (t) { t.hidden = false; });
+          document.querySelectorAll('.js-verkocht').forEach(function (e) { e.textContent = String(d.verkocht); });
+          document.querySelectorAll('.js-totaal').forEach(function (e) { e.textContent = String(d.totaal); });
+          requestAnimationFrame(function () {
+            document.querySelectorAll('.js-balk').forEach(function (e) { e.style.width = Math.min(100, deel * 100) + '%'; });
+          });
+        }
+        if (op) {
+          var nr = parseInt(d.drop, 10) || 1;
+          document.querySelectorAll('.js-drop').forEach(function (e) { e.textContent = String(nr); });
+          document.querySelectorAll('.js-volgende').forEach(function (e) { e.textContent = String(nr + 1); });
+          document.querySelectorAll('.js-bestel').forEach(function (e) { e.hidden = true; });
+          document.querySelectorAll('.js-uitverkocht').forEach(function (e) { e.hidden = false; });
+        }
+      })
+      .catch(function () {});
+  }
+
+  // Maillinks: niet elke computer heeft een mailprogramma ingesteld. Daarom kopiëren we het adres
+  // ook, met een korte melding. De link opent daarnaast gewoon het mailprogramma, als dat er is.
+  var kopieKlok = null;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || !navigator.clipboard || !window.isSecureContext) return;
+    var adres = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    navigator.clipboard.writeText(adres).then(function () {
+      var m = document.querySelector('.kopie-melding');
+      if (!m) {
+        m = document.createElement('div');
+        m.className = 'kopie-melding';
+        m.setAttribute('role', 'status');
+        document.body.appendChild(m);
+      }
+      m.textContent = 'E-mailadres gekopieerd: ' + adres;
+      requestAnimationFrame(function () { m.classList.add('zichtbaar'); });
+      clearTimeout(kopieKlok);
+      kopieKlok = setTimeout(function () { m.classList.remove('zichtbaar'); }, 3500);
+    }).catch(function () {});
+  });
+})();

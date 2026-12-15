@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Je hebt op een Duimrust-puck getikt</title>
+<meta name="description" content="Met een Duimrust-puck neem je even pauze van de apps die je blokkeert. Daarvoor heb je de gratis app nodig.">
+<meta name="theme-color" content="#EDEFF3">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<header class="kop">
+  <div class="kop-binnen">
+    <a class="logo" href="../index.html" aria-label="Duimrust, naar de homepagina">duimrust</a>
+  </div>
+</header>
+
+<main id="inhoud">
+  <section class="pagina-kop">
+    <div class="binnen">
+      <p class="meter"><b>Hoi!</b></p>
+      <h1>Je hebt op een Duimrust-puck getikt.</h1>
+      <p class="lead">Duimrust is een gratis app die social media en andere apps blokkeert. Met deze puck neem je even pauze. Daarvoor heb je de app nodig.</p>
+    </div>
+  </section>
+
+  <div class="tekst">
+    <div class="tik-kaart js-android">
+      <h2 style="margin-top:0">Android</h2>
+      <p class="js-play-tekst">De app komt eraan. Zet je op de wachtlijst, dan hoor je het als eerste.</p>
+      <a class="knop js-play-knop" href="https://tally.so/r/7Xd876">Zet me op de wachtlijst</a>
+    </div>
+
+    <div class="tik-kaart js-iphone">
+      <h2 style="margin-top:0">iPhone</h2>
+      <p>De iPhone-versie komt later. Zet je op de lijst, dan krijg je één mail zodra hij er is.</p>
+      <a class="knop omlijnd" href="https://tally.so/r/7Xd876">Naar de wachtlijst</a>
+    </div>
+
+    <a class="terug" href="../index.html">Wat is Duimrust?</a>
+  </div>
+</main>
+
+<footer class="voet">
+  <div class="voet-binnen">
+    <div class="voet-merk">
+      <p class="logo">duimrust</p>
+      <p>Vraag of idee? Mail me: <a href="mailto:hoi@duimrust.nl">hoi@duimrust.nl</a>. Ik reageer binnen 3 werkdagen.</p>
+    </div>
+    <div>
+      <h2>Duimrust</h2>
+      <ul>
+        <li><a href="../index.html#hoe">Hoe het werkt</a></li>
+        <li><a href="../open.html">Open boek</a></li>
+        <li><a href="../index.html#vragen">Vragen</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Regels</h2>
+      <ul>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="voet-noot"><span>Geen cookies. Geen trackers.</span><span>De code komt uiterlijk bij de eerste drop online.</span></p>
+  <p class="woordmerk" aria-hidden="true">duimrust</p>
+</footer>
+
+<script>
+  const PLAY_STORE_LIVE = false;
+  const PLAY_STORE = 'https://play.google.com/store/apps/details?id=nl.duimrust.app';
+
+  if (PLAY_STORE_LIVE) {
+    document.querySelector('.js-play-tekst').textContent = 'Download de app. Daarna koppel je je puck in een paar stappen.';
+    const knop = document.querySelector('.js-play-knop');
+    knop.textContent = 'Naar de Play Store';
+    knop.href = PLAY_STORE;
+  }
+
+  // Laat alleen zien wat bij jouw telefoon past. Onbekend? Dan blijven beide staan.
+  const ua = navigator.userAgent;
+  const isAndroid = /Android/i.test(ua);
+  const isIphone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (isAndroid) document.querySelector('.js-iphone').hidden = true;
+  if (isIphone) document.querySelector('.js-android').hidden = true;
+</script>
+</body>
+</html>
