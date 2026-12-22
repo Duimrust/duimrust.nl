@@ -65,26 +65,36 @@
       </div>
 
       <figure class="held-beeld">
-        <svg viewBox="0 0 480 486" role="img" aria-label="Een Android-telefoon tikt op een grijze puck met een oranje ring. Eerst staat het blokscherm van Duimrust open. Na een tik volgt de melding Pauze 15 minuten en ga je naar het startscherm, waar je Instagram opent. Na een tweede tik volgt de melding Weer geblokkeerd en staat het blokscherm er weer.">
-          <ellipse class="schaduw" cx="240" cy="444" rx="178" ry="30" fill="#172033" opacity=".1"/>
+        <svg viewBox="0 0 480 486" role="img" aria-label="Een Android-telefoon tikt op een grijze puck met een oranje ring. Eerst staat het blokscherm van Duimrust open. Na een tik volgt de melding 15 minuten pauze en ga je naar het startscherm, waar je Instagram opent. Na een tweede tik volgt de melding Duimrust staat weer aan en staat het blokscherm er weer.">
+          <defs>
+            <linearGradient id="puck-zij" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#696C6E"/><stop offset=".24" stop-color="#A9ACAE"/><stop offset=".55" stop-color="#808385"/><stop offset="1" stop-color="#55585A"/></linearGradient>
+            <linearGradient id="puck-rand" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#D3D6D8"/><stop offset=".45" stop-color="#9FA2A4"/><stop offset="1" stop-color="#6F7274"/></linearGradient>
+            <linearGradient id="puck-top" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C6C9CB"/><stop offset="1" stop-color="#A1A4A6"/></linearGradient>
+            <linearGradient id="puck-ring" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFAB78"/><stop offset="1" stop-color="#EE8A54"/></linearGradient>
+            <radialGradient id="puck-glans"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <radialGradient id="puck-schaduw"><stop offset=".55" stop-color="#172033" stop-opacity=".26"/><stop offset="1" stop-color="#172033" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse class="schaduw" cx="246" cy="446" rx="206" ry="38" fill="url(#puck-schaduw)"/>
           <g class="golven" fill="none" stroke="#E5703A" stroke-width="2.5">
             <ellipse class="golf" cx="240" cy="372" rx="170" ry="50"/>
             <ellipse class="golf twee" cx="240" cy="372" rx="170" ry="50"/>
           </g>
-          <ellipse cx="240" cy="426.4" rx="170" ry="50" fill="#77797B"/>
-          <rect x="70" y="385.5" width="340" height="40.8" fill="#77797B"/>
+          <path d="M70 385.5v40.9a170 50 0 0 0 340 0v-40.9z" fill="url(#puck-zij)"/>
           <path d="M406.5 398.8L403.9 402.1V435.3L406.5 432.1zM399.1 406.4L394.8 409.4V442.7L399.1 439.6zM387.8 413.5L381.9 416.3V449.6L387.8 446.7zM372.9 420.0L365.5 422.5V455.8L372.9 453.2zM354.6 425.7L346.1 427.9V461.1L354.6 459.0zM333.6 430.5L324.0 432.3V465.5L333.6 463.8zM310.2 434.3L299.8 435.6V468.8L310.2 467.6zM285.1 437.0L274.2 437.8V471.0L285.1 470.2zM258.9 438.5L247.7 438.7V472.0L258.9 471.7zM232.3 438.7L221.1 438.5V471.7L232.3 472.0zM205.8 437.8L194.9 437.0V470.2L205.8 471.0zM180.2 435.6L169.8 434.3V467.6L180.2 468.8zM156.0 432.3L146.4 430.5V463.8L156.0 465.5zM133.9 427.9L125.4 425.7V459.0L133.9 461.1zM114.5 422.5L107.1 420.0V453.2L114.5 455.8zM98.1 416.3L92.2 413.5V446.7L98.1 449.6zM85.2 409.4L80.9 406.4V439.6L85.2 442.7zM76.1 402.1L73.5 398.8V432.1L76.1 435.3z" fill="#5F6163"/>
-          <ellipse cx="240" cy="385.5" rx="170" ry="50" fill="#828486"/>
-          <ellipse cx="240" cy="380.1" rx="168.9" ry="49.7" fill="#8E9092"/>
-          <ellipse cx="240" cy="375.8" rx="166.6" ry="49" fill="#9C9EA0"/>
-          <ellipse cx="240" cy="372" rx="162.6" ry="47.8" fill="#AEB1B3"/>
-          <ellipse cx="240" cy="372" rx="92.1" ry="27.1" fill="#F99963"/>
-          <ellipse cx="240" cy="372" rx="37.7" ry="11.1" fill="#AEB1B3"/>
+          <ellipse cx="240" cy="385.5" rx="170" ry="50" fill="url(#puck-zij)"/>
+          <ellipse cx="240" cy="380.1" rx="168.9" ry="49.7" fill="url(#puck-rand)"/>
+          <ellipse cx="240" cy="375.8" rx="166.6" ry="49" fill="url(#puck-rand)"/>
+          <ellipse cx="240" cy="372" rx="162.6" ry="47.8" fill="url(#puck-top)"/>
+          <ellipse cx="240" cy="372" rx="92.1" ry="27.1" fill="url(#puck-ring)"/>
+          <ellipse cx="240" cy="372" rx="37.7" ry="11.1" fill="url(#puck-top)"/>
+          <g fill="none" stroke="#000" stroke-opacity=".055" stroke-width=".8"><ellipse cx="240" cy="372" rx="16.3" ry="4.8"/><ellipse cx="240" cy="372" rx="27.6" ry="8.1"/><ellipse cx="240" cy="372" rx="48.8" ry="14.3"/><ellipse cx="240" cy="372" rx="60.2" ry="17.7"/><ellipse cx="240" cy="372" rx="71.5" ry="21.0"/><ellipse cx="240" cy="372" rx="82.9" ry="24.4"/><ellipse cx="240" cy="372" rx="102.4" ry="30.1"/><ellipse cx="240" cy="372" rx="113.8" ry="33.5"/><ellipse cx="240" cy="372" rx="125.2" ry="36.8"/><ellipse cx="240" cy="372" rx="136.6" ry="40.2"/><ellipse cx="240" cy="372" rx="148.0" ry="43.5"/><ellipse cx="240" cy="372" rx="156.1" ry="45.9"/></g>
+          <g fill="none" stroke="#502410" stroke-opacity=".28" stroke-width=".9"><ellipse cx="240" cy="372" rx="92.1" ry="27.1"/><ellipse cx="240" cy="372" rx="37.7" ry="11.1"/></g>
+          <clipPath id="puck-a"><ellipse cx="240" cy="372" rx="162.6" ry="47.8"/></clipPath><g clip-path="url(#puck-a)"><ellipse class="glans" cx="172" cy="355" rx="122" ry="45" fill="url(#puck-glans)"/></g>
           <g class="telefoon">
             <g transform="rotate(-7 240 180)">
               <rect x="309" y="78" width="5" height="36" rx="1.8" fill="#0F1626"/>
               <rect x="309" y="126" width="5" height="21" rx="1.8" fill="#0F1626"/>
-              <rect x="168.5" y="24.5" width="143" height="291" rx="15" fill="#172033"/>
+              <rect x="168.5" y="24.5" width="143" height="291" rx="15" fill="#0A0E17"/><rect x="169" y="25" width="142" height="290" rx="14.5" fill="none" stroke="#5B6880" stroke-opacity=".55"/>
               <clipPath id="app-scherm"><rect width="360" height="758" rx="29"/></clipPath>
               <g class="app" transform="translate(173 29) scale(.37222)" clip-path="url(#app-scherm)" font-family="Roboto, 'SamsungOne', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">
                 <g class="scherm-thuis">
@@ -157,19 +167,20 @@
                 </g>
 
                 <g class="scherm-a">
-                  <rect width="360" height="758" fill="#0E0E0D"/>
-                  <rect x="148" y="150" width="64" height="64" rx="16" fill="#E4DEE8"/>
-                  <rect x="164" y="168" width="32" height="28" rx="8" fill="none" stroke="#857C8E" stroke-width="3.5"/>
-                  <circle cx="180" cy="182" r="6.5" fill="none" stroke="#857C8E" stroke-width="3.5"/>
-                  <text x="180" y="257" font-size="26" font-weight="600" letter-spacing="-.4" fill="#F3F1EE">Instagram is geblokkeerd</text>
-                  <text x="180" y="288" font-size="16" fill="#A09B95">Tik je puck voor 15 min pauze.</text>
-                  <circle cx="180" cy="408" r="66" fill="#2B2927"/>
-                  <circle cx="180" cy="408" r="66" fill="none" stroke="#EA7A50" stroke-width="4.6"/>
-                  <circle cx="180" cy="408" r="22.4" fill="#EA7A50" fill-opacity=".18"/>
-                  <circle cx="180" cy="408" r="22.4" fill="none" stroke="#EA7A50" stroke-width="3.3"/>
-                  <rect x="24" y="627" width="312" height="52" rx="26" fill="#EA7A50"/>
-                  <text x="180" y="658.5" font-size="16" font-weight="500" fill="#fff">Naar startscherm</text>
-                  <text x="180" y="708" font-size="15" fill="#A09B95">Noodknop · nog 3 deze maand</text>
+                  <rect width="360" height="758" fill="#172033"/>
+                  <path d="M187.5 141.3L188.9 123.3M202.2 143.6L206.4 126.1M216.4 148.2L223.2 131.6M229.6 155.0L239.0 139.7M241.7 163.7L253.4 150.1M252.3 174.3L265.9 162.6M261.0 186.4L276.3 177.0M267.8 199.6L284.4 192.8M272.4 213.8L289.9 209.6M274.7 228.5L292.7 227.1M274.7 243.5L292.7 244.9M272.4 258.2L289.9 262.4M267.8 272.4L284.4 279.2M261.0 285.6L276.3 295.0M252.3 297.7L265.9 309.4M241.7 308.3L253.4 321.9M229.6 317.0L239.0 332.3M216.4 323.8L223.2 340.4M202.2 328.4L206.4 345.9M187.5 330.7L188.9 348.7M172.5 330.7L171.1 348.7M157.8 328.4L153.6 345.9M143.6 323.8L136.8 340.4M130.4 317.0L121.0 332.3M118.3 308.3L106.6 321.9M107.7 297.7L94.1 309.4M99.0 285.6L83.7 295.0M92.2 272.4L75.6 279.2M87.6 258.2L70.1 262.4M85.3 243.5L67.3 244.9M85.3 228.5L67.3 227.1M87.6 213.8L70.1 209.6M92.2 199.6L75.6 192.8M99.0 186.4L83.7 177.0M107.7 174.3L94.1 162.6M118.3 163.7L106.6 150.1M130.4 155.0L121.0 139.7M143.6 148.2L136.8 131.6M157.8 143.6L153.6 126.1M172.5 141.3L171.1 123.3" stroke="#F0834F" stroke-width="5.2" stroke-linecap="round"/>
+                  <rect x="136" y="192" width="88" height="88" rx="24" fill="#E4DEE8"/>
+                  <rect x="158" y="216.5" width="44" height="39" rx="11" fill="none" stroke="#857C8E" stroke-width="4.8"/>
+                  <circle cx="180" cy="236" r="9" fill="none" stroke="#857C8E" stroke-width="4.8"/>
+                  <g font-family="Fraunces, Georgia, serif" fill="#F3F4F7">
+                    <text x="180" y="414" font-size="36" font-weight="600" letter-spacing="-.4">Even geen</text>
+                    <text x="180" y="454" font-size="36" font-weight="600" letter-spacing="-.4">Instagram.</text>
+                    <text x="180" y="545" font-size="20">Je wilde gitaar leren spelen.</text>
+                  </g>
+                  <text x="180" y="487" font-size="17" fill="#B9C0CF">Tik je puck voor 15 minuten pauze.</text>
+                  <rect x="24" y="623" width="312" height="56" rx="28" fill="#F0834F"/>
+                  <text x="180" y="656.5" font-size="16" font-weight="600" fill="#172033">Naar startscherm</text>
+                  <text x="180" y="708" font-size="15" fill="#B9C0CF">Noodknop · nog 3 deze maand</text>
                 </g>
 
                 <text x="40" y="40" text-anchor="start" font-size="14" font-weight="500" fill="#F2F0EC">23:40</text>
@@ -179,18 +190,14 @@
                 <rect x="323" y="33" width="2" height="4" rx="1" fill="#F2F0EC"/>
 
                 <g class="toast-pauze">
-                  <rect x="99" y="611" width="162" height="44" rx="22" fill="#000" opacity=".25" transform="translate(0 2)"/>
-                  <rect x="99" y="611" width="162" height="44" rx="22" fill="#4A2A1F" fill-opacity=".88"/>
-                  <rect x="119" y="621.5" width="23" height="23" rx="7" fill="#CF5D37"/>
-                  <circle cx="130.5" cy="633" r="5" fill="none" stroke="#fff" stroke-width="4.6"/>
-                  <text x="151" y="638.5" text-anchor="start" font-size="15" textLength="89" fill="#F5F5F5">Pauze · 15 min</text>
+                  <rect x="66.5" y="58" width="227" height="52" rx="26" fill="#172033" stroke="#34415E"/>
+                  <g transform="translate(94.5 84) scale(0.140)"><circle r="100" fill="url(#puck-rand)"/><circle r="94" fill="none" stroke="#55585A" stroke-width="9" stroke-dasharray="7.4 7.37"/><circle r="88" fill="url(#puck-top)"/><circle r="38.2" fill="none" stroke="url(#puck-ring)" stroke-width="32"/></g>
+                  <text x="120.5" y="90" text-anchor="start" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="600" textLength="151" fill="#F3F4F7">15 minuten pauze</text>
                 </g>
                 <g class="toast">
-                  <rect x="85.5" y="611" width="189" height="44" rx="22" fill="#000" opacity=".25" transform="translate(0 2)"/>
-                  <rect x="85.5" y="611" width="189" height="44" rx="22" fill="#4A2A1F" fill-opacity=".88"/>
-                  <rect x="105.5" y="621.5" width="23" height="23" rx="7" fill="#CF5D37"/>
-                  <circle cx="117" cy="633" r="5" fill="none" stroke="#fff" stroke-width="4.6"/>
-                  <text x="137.5" y="638.5" text-anchor="start" font-size="15" textLength="116" fill="#F5F5F5">Weer geblokkeerd</text>
+                  <rect x="36.0" y="58" width="288" height="52" rx="26" fill="#172033" stroke="#34415E"/>
+                  <g transform="translate(64.0 84) scale(0.140)"><circle r="100" fill="url(#puck-rand)"/><circle r="94" fill="none" stroke="#55585A" stroke-width="9" stroke-dasharray="7.4 7.37"/><circle r="88" fill="url(#puck-top)"/><circle r="38.2" fill="none" stroke="url(#puck-ring)" stroke-width="32"/></g>
+                  <text x="90.0" y="90" text-anchor="start" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="600" textLength="212" fill="#F3F4F7">Duimrust staat weer aan</text>
                 </g>
                 <rect x="117" y="747" width="126" height="4" rx="2" fill="#fff" opacity=".38"/>
               </g>
@@ -233,16 +240,30 @@
           <span class="groot-getal" aria-hidden="true">1</span>
           <h3>Kies je apps</h3>
           <p>Elke app kan: TikTok, Instagram en YouTube, maar ook games of nieuws. Vanaf nu zijn ze geblokkeerd, ook als Duimrust zelf niet openstaat.</p>
+          <svg class="stap-beeld" viewBox="0 0 300 76" aria-hidden="true"><g transform="translate(6 14)"><rect x="-5" y="-5" width="54" height="54" rx="18" fill="none" stroke="#E5703A" stroke-width="2.5"/><rect width="44" height="44" rx="13" fill="#C9705B"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l12 7-12 7z" fill="#fff"/></g></g><g transform="translate(70 14)"><rect x="-5" y="-5" width="54" height="54" rx="18" fill="none" stroke="#E5703A" stroke-width="2.5"/><rect width="44" height="44" rx="13" fill="#6F8FB3"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="13" width="20" height="18" rx="5"/><circle cx="22" cy="22" r="3.6"/></g></g><g transform="translate(134 14)"><rect x="-5" y="-5" width="54" height="54" rx="18" fill="none" stroke="#E5703A" stroke-width="2.5"/><rect width="44" height="44" rx="13" fill="#8E7DB3"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22h8M18 18v8"/><path d="M28 20v.01M31 25v.01"/></g></g><g transform="translate(198 14)"><rect width="44" height="44" rx="13" fill="#7FA37A"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 14h18v13H22l-5 5v-5h-4z"/></g></g></svg>
         </li>
         <li>
           <span class="groot-getal" aria-hidden="true">2</span>
           <h3>Leg je puck ver weg</h3>
           <p>In de keuken, de gang of een andere kamer. Niet naast je bed. Hoe verder, hoe beter.</p>
+          <svg class="stap-beeld" viewBox="0 0 300 76" aria-hidden="true">
+            <rect x="8" y="10" width="30" height="56" rx="7" fill="#172033"/><rect x="11" y="13" width="24" height="50" rx="4.5" fill="#2A3654"/><circle cx="23" cy="17.5" r="1.6" fill="#172033"/>
+            <mask id="stap-weg" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="76"><path class="trek" pathLength="100" d="M52 40C92 4 126 72 166 44C186 30 206 30 224 36" fill="none" stroke="#fff" stroke-width="8"/></mask>
+            <path d="M52 40C92 4 126 72 166 44C186 30 206 30 224 36" fill="none" stroke="#E5703A" stroke-width="2.6" stroke-dasharray="7 8" mask="url(#stap-weg)"/>
+            <ellipse cx="262" cy="44" rx="33" ry="31" fill="url(#puck-schaduw)"/><g transform="translate(260 38) scale(0.290)"><circle r="100" fill="url(#puck-rand)"/><circle r="94" fill="none" stroke="#55585A" stroke-width="9" stroke-dasharray="7.4 7.37"/><circle r="88" fill="url(#puck-top)"/><circle r="38.2" fill="none" stroke="url(#puck-ring)" stroke-width="32"/></g>
+          </svg>
         </li>
         <li>
           <span class="groot-getal" aria-hidden="true">3</span>
           <h3>Tik voor een pauze</h3>
           <p>Je pauze duurt 5, 15 of 30 minuten, dat stel je zelf in. Daarna blokkeert alles vanzelf weer. Eerder klaar? Tik nog een keer.</p>
+          <svg class="stap-beeld" viewBox="0 0 300 76" aria-hidden="true">
+            <mask id="stap-tijd" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="76"><circle class="trek" pathLength="100" cx="40" cy="38" r="31" fill="none" stroke="#fff" stroke-width="16" transform="rotate(-90 40 38)"/></mask>
+            <path d="M42.3 9.0L42.7 3.1M46.8 9.7L48.2 4.0M51.1 11.1L53.4 5.7M55.2 13.2L58.3 8.2M58.9 15.9L62.7 11.4M62.1 19.1L66.6 15.3M64.8 22.8L69.8 19.7M66.9 26.9L72.3 24.6M68.3 31.2L74.0 29.8M69.0 35.7L74.9 35.3M69.0 40.3L74.9 40.7M68.3 44.8L74.0 46.2M66.9 49.1L72.3 51.4M64.8 53.2L69.8 56.3M62.1 56.9L66.6 60.7M58.9 60.1L62.7 64.6M55.2 62.8L58.3 67.8M51.1 64.9L53.4 70.3M46.8 66.3L48.2 72.0M42.3 67.0L42.7 72.9M37.7 67.0L37.3 72.9M33.2 66.3L31.8 72.0M28.9 64.9L26.6 70.3M24.8 62.8L21.7 67.8M21.1 60.1L17.3 64.6M17.9 56.9L13.4 60.7M15.2 53.2L10.2 56.3M13.1 49.1L7.7 51.4M11.7 44.8L6.0 46.2M11.0 40.3L5.1 40.7M11.0 35.7L5.1 35.3M11.7 31.2L6.0 29.8M13.1 26.9L7.7 24.6M15.2 22.8L10.2 19.7M17.9 19.1L13.4 15.3M21.1 15.9L17.3 11.4M24.8 13.2L21.7 8.2M28.9 11.1L26.6 5.7M33.2 9.7L31.8 4.0M37.7 9.0L37.3 3.1" stroke="#D9DEE8" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M42.3 9.0L42.7 3.1M46.8 9.7L48.2 4.0M51.1 11.1L53.4 5.7M55.2 13.2L58.3 8.2M58.9 15.9L62.7 11.4M62.1 19.1L66.6 15.3M64.8 22.8L69.8 19.7M66.9 26.9L72.3 24.6M68.3 31.2L74.0 29.8M69.0 35.7L74.9 35.3M69.0 40.3L74.9 40.7M68.3 44.8L74.0 46.2M66.9 49.1L72.3 51.4M64.8 53.2L69.8 56.3M62.1 56.9L66.6 60.7M58.9 60.1L62.7 64.6M55.2 62.8L58.3 67.8M51.1 64.9L53.4 70.3M46.8 66.3L48.2 72.0M42.3 67.0L42.7 72.9M37.7 67.0L37.3 72.9M33.2 66.3L31.8 72.0M28.9 64.9L26.6 70.3M24.8 62.8L21.7 67.8M21.1 60.1L17.3 64.6M17.9 56.9L13.4 60.7M15.2 53.2L10.2 56.3M13.1 49.1L7.7 51.4M11.7 44.8L6.0 46.2M11.0 40.3L5.1 40.7M11.0 35.7L5.1 35.3M11.7 31.2L6.0 29.8M13.1 26.9L7.7 24.6M15.2 22.8L10.2 19.7M17.9 19.1L13.4 15.3M21.1 15.9L17.3 11.4M24.8 13.2L21.7 8.2M28.9 11.1L26.6 5.7M33.2 9.7L31.8 4.0M37.7 9.0L37.3 3.1" stroke="#E5703A" stroke-width="1.9" stroke-linecap="round" mask="url(#stap-tijd)"/>
+            <text x="40" y="45.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="600" fill="#172033">15</text>
+            <text x="94" y="43.5" font-size="15" fill="#47506A">minuten pauze</text>
+          </svg>
         </li>
       </ol>
 
@@ -423,22 +444,24 @@
         <div class="drop-beeld">
           <span class="drop-nummer">Drop 1 · Android</span>
           <svg viewBox="0 0 300 170" aria-hidden="true">
-            <ellipse cx="150" cy="150" rx="128" ry="18" fill="#172033" opacity=".1"/>
+            <ellipse cx="154" cy="138" rx="146" ry="27" fill="url(#puck-schaduw)"/>
             <g fill="none" stroke="#E5703A" stroke-width="2">
               <ellipse class="drop-golf" cx="150" cy="80" rx="120" ry="36"/>
               <ellipse class="drop-golf twee" cx="150" cy="80" rx="120" ry="36"/>
               <ellipse class="drop-golf drie" cx="150" cy="80" rx="120" ry="36"/>
             </g>
             <g class="drop-puck">
-              <ellipse cx="150" cy="118.3" rx="120" ry="36" fill="#77797B"/>
-              <rect x="30" y="89.5" width="240" height="28.8" fill="#77797B"/>
+              <path d="M30 89.5v28.8a120 36 0 0 0 240 0V89.5z" fill="url(#puck-zij)"/>
               <path d="M267.5 99.1L265.7 101.4V124.8L267.5 122.5zM262.3 104.5L259.3 106.7V130.1L262.3 127.9zM254.3 109.6L250.2 111.6V135.1L254.3 133.0zM243.8 114.3L238.6 116.1V139.5L243.8 137.7zM230.9 118.4L224.9 120.0V143.4L230.9 141.8zM216.1 121.9L209.3 123.1V146.6L216.1 145.3zM199.6 124.6L192.2 125.5V149.0L199.6 148.0zM181.9 126.5L174.1 127.1V150.5L181.9 150.0zM163.4 127.6L155.4 127.8V151.2L163.4 151.0zM144.6 127.8L136.6 127.6V151.0L144.6 151.2zM125.9 127.1L118.1 126.5V150.0L125.9 150.5zM107.8 125.5L100.4 124.6V148.0L107.8 149.0zM90.7 123.1L83.9 121.9V145.3L90.7 146.6zM75.1 120.0L69.1 118.4V141.8L75.1 143.4zM61.4 116.1L56.2 114.3V137.7L61.4 139.5zM49.8 111.6L45.7 109.6V133.0L49.8 135.1zM40.7 106.7L37.7 104.5V127.9L40.7 130.1zM34.3 101.4L32.5 99.1V122.5L34.3 124.8z" fill="#5F6163"/>
-              <ellipse cx="150" cy="89.5" rx="120" ry="36" fill="#828486"/>
-              <ellipse cx="150" cy="85.7" rx="119.2" ry="35.8" fill="#8E9092"/>
-              <ellipse cx="150" cy="82.7" rx="117.6" ry="35.3" fill="#9C9EA0"/>
-              <ellipse cx="150" cy="80" rx="114.8" ry="34.4" fill="#AEB1B3"/>
-              <ellipse cx="150" cy="80" rx="65" ry="19.5" fill="#F99963"/>
-              <ellipse cx="150" cy="80" rx="26.6" ry="8" fill="#AEB1B3"/>
+              <ellipse cx="150" cy="89.5" rx="120" ry="36" fill="url(#puck-zij)"/>
+              <ellipse cx="150" cy="85.7" rx="119.2" ry="35.8" fill="url(#puck-rand)"/>
+              <ellipse cx="150" cy="82.7" rx="117.6" ry="35.3" fill="url(#puck-rand)"/>
+              <ellipse cx="150" cy="80" rx="114.8" ry="34.4" fill="url(#puck-top)"/>
+              <ellipse cx="150" cy="80" rx="65" ry="19.5" fill="url(#puck-ring)"/>
+              <ellipse cx="150" cy="80" rx="26.6" ry="8" fill="url(#puck-top)"/>
+              <g fill="none" stroke="#000" stroke-opacity=".055" stroke-width=".8"><ellipse cx="150" cy="80" rx="11.5" ry="3.4"/><ellipse cx="150" cy="80" rx="19.5" ry="5.8"/><ellipse cx="150" cy="80" rx="34.4" ry="10.3"/><ellipse cx="150" cy="80" rx="42.5" ry="12.7"/><ellipse cx="150" cy="80" rx="50.5" ry="15.1"/><ellipse cx="150" cy="80" rx="58.5" ry="17.5"/><ellipse cx="150" cy="80" rx="72.3" ry="21.7"/><ellipse cx="150" cy="80" rx="80.4" ry="24.1"/><ellipse cx="150" cy="80" rx="88.4" ry="26.5"/><ellipse cx="150" cy="80" rx="96.4" ry="28.9"/><ellipse cx="150" cy="80" rx="104.5" ry="31.3"/><ellipse cx="150" cy="80" rx="110.2" ry="33.0"/></g>
+          <g fill="none" stroke="#502410" stroke-opacity=".28" stroke-width=".9"><ellipse cx="150" cy="80" rx="65" ry="19.5"/><ellipse cx="150" cy="80" rx="26.6" ry="8.0"/></g>
+          <clipPath id="puck-b"><ellipse cx="150" cy="80" rx="114.8" ry="34.4"/></clipPath><g clip-path="url(#puck-b)"><ellipse cx="102" cy="68" rx="86" ry="33" fill="url(#puck-glans)"/></g>
             </g>
           </svg>
         </div>

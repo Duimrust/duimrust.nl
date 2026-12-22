@@ -53,8 +53,8 @@
   }
 
   // Zelf proberen: tik op de puck bovenaan. Precies zoals de app:
-  // - Tik 1 (blokscherm open): het blokscherm sluit, je bent terug in Instagram, met de melding "Pauze · 15 min" (2 s).
-  // - Tik 2 (tijdens de pauze): melding "Weer geblokkeerd" (2 s) en het blokscherm komt meteen terug.
+  // - Tik 1 (blokscherm open): het blokscherm sluit, je bent terug in Instagram, met de melding "15 minuten pauze" (2,5 s).
+  // - Tik 2 (tijdens de pauze): melding "Duimrust staat weer aan" (2,5 s) en het blokscherm komt meteen terug.
   var beeld = document.querySelector('.held-beeld');
   var held = beeld && beeld.querySelector('svg');
   if (held && held.querySelector('.scherm-a')) {
@@ -92,10 +92,21 @@
       var soort = pauze ? 'toont-pauze' : 'toont-toast';
       beeld.classList.remove('toont-pauze', 'toont-toast');
       beeld.classList.add(soort);
-      toastKlok = setTimeout(function () { beeld.classList.remove(soort); }, 2000);
+      toastKlok = setTimeout(function () { beeld.classList.remove(soort); }, 2500);
       tril(pauze ? [70] : [60, 110, 60]); // dezelfde trillingen als de app (Geluid.kt: OPEN en DICHT)
     }
     held.addEventListener('click', tik);
+    // Het licht op de puck volgt je muis een beetje. Alleen met een echte muis.
+    var glans = held.querySelector('.glans');
+    if (glans && !rustig && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelector('.held').addEventListener('pointermove', function (e) {
+        var r = held.getBoundingClientRect();
+        var x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 600));
+        var y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height * .76) / 500));
+        glans.style.setProperty('--lx', (68 + x * 95).toFixed(0));
+        glans.style.setProperty('--ly', (y * 16).toFixed(0));
+      }, { passive: true });
+    }
     // Focusrand alleen voor toetsenbord: niet bij klikken of tikken.
     var metTab = false;
     document.addEventListener('keydown', function (e) { if (e.key === 'Tab') metTab = true; });
@@ -116,6 +127,10 @@
       rij.classList.add('rij');
       [].forEach.call(rij.children, function (kind, i) { kind.style.setProperty('--i', i); });
     });
+    var tekenaar = new IntersectionObserver(function (items) {
+      items.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add('getekend'); tekenaar.unobserve(i.target); } });
+    }, { threshold: 0.8 });
+    document.querySelectorAll('.stap-beeld').forEach(function (s) { tekenaar.observe(s); });
     var kijker = new IntersectionObserver(function (items) {
       items.forEach(function (i) { if (i.isIntersecting) i.target.classList.add('zien'); });
     }, { rootMargin: '0px 0px -8% 0px' });
