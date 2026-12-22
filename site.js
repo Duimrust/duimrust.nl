@@ -175,10 +175,16 @@
     function teken() {
       gepland = false;
       var jij = hoogte * 0.6; // hier "loop" jij op het scherm
+      var onderweg = false;
       lijnen.forEach(function (l) {
         var r = l.getBoundingClientRect();
-        l.style.setProperty('--vol', Math.round(Math.max(0, Math.min(r.height, jij - r.top))) + 'px');
+        var doel = Math.max(0, Math.min(r.height, jij - r.top));
+        var vol = l._vol === undefined || rustig ? doel : l._vol + (doel - l._vol) * 0.14;
+        if (Math.abs(doel - vol) < 0.5) vol = doel; else onderweg = true;
+        if (vol !== l._vol) l.style.setProperty('--vol', vol.toFixed(1) + 'px');
+        l._vol = vol;
       });
+      if (onderweg) plan();
       var nu = 0;
       meters.forEach(function (m) {
         var top = m.getBoundingClientRect().top;
