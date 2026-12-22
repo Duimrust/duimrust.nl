@@ -208,20 +208,17 @@
       <div class="op">
         <p class="meter"><b>2 m</b> Herkenbaar?</p>
         <h2 class="kop2" id="kop-herkenbaar">Wilskracht verliest. Een drempel niet.</h2>
-        <p class="lead">Een timer klik je weg. <strong>Opstaan doe je niet zomaar.</strong> Daarom ligt je puck ergens anders, en moet je ervoor lopen.</p>
+        <p class="lead">Een timer klik je weg. <strong>Opstaan doe je niet zomaar.</strong> Onderweg bedenk je of je het echt wilt.</p>
       </div>
+      <figure class="foto op">
+        <img src="media/prototype-4.jpg" alt="Prototype 4 van de Duimrust-puck: grijs met een oranje ring en ribbels aan de zijkant" loading="lazy" width="800" height="1000">
+        <figcaption>Prototype 4, de beste tot nu toe. Bijna perfect. De onderkant moet nog helemaal dicht en de randjes mogen gladder.</figcaption>
+      </figure>
       <ol class="tijdlijn op" aria-label="Zo voelt de drempel">
         <li><span class="tijd">23:40</span><p>Je ligt in bed. Je duim gaat naar Instagram.</p></li>
         <li><span class="tijd">23:40</span><p>Geblokkeerd. Voor een pauze moet je naar je puck in de keuken.</p></li>
         <li><span class="tijd">23:41</span><p>Je blijft liggen. Telefoon weg. Slapen.</p></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="zin-band route" aria-label="Het idee">
-    <div class="binnen op">
-      <p class="zin">Een paar stappen. Meer niet.</p>
-      <p>Onderweg bedenk je of je het echt wilt. Meestal wil je het dan niet meer.</p>
     </div>
   </section>
 
@@ -249,10 +246,6 @@
         </li>
       </ol>
 
-      <figure class="foto op">
-        <img src="media/prototype-4.jpg" alt="Prototype 4 van de Duimrust-puck: grijs met een oranje ring en ribbels aan de zijkant" loading="lazy" width="800" height="1000">
-        <figcaption>Prototype 4, de beste tot nu toe. Bijna perfect. De onderkant moet nog helemaal dicht en de randjes mogen gladder.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -275,16 +268,16 @@
               <caption class="sr">Opbouw van de prijs van één puck</caption>
               <tbody>
                 <tr><th scope="row">Puck (filament)</th><td>€&nbsp;0,25</td></tr>
-                <tr><th scope="row">NFC&#8209;tag</th><td>€&nbsp;0,25</td></tr>
+                <tr><th scope="row">NFC&#8209;tag</th><td>€&nbsp;0,30</td></tr>
                 <tr><th scope="row">Verpakking</th><td>€&nbsp;0,50</td></tr>
                 <tr><th scope="row">Porto</th><td>€&nbsp;3,74</td></tr>
                 <tr><th scope="row">Betaalkosten</th><td>€&nbsp;0,29</td></tr>
-                <tr class="mij"><th scope="row">Voor mij</th><td>€&nbsp;9,92</td></tr>
+                <tr class="mij"><th scope="row">Voor mij</th><td>€&nbsp;9,87</td></tr>
               </tbody>
               <tfoot><tr><th scope="row">Jij betaalt</th><td>€&nbsp;14,95</td></tr></tfoot>
             </table>
           </div>
-          <p class="klein" style="margin-top:36px">Bij 2 pucks betaal je €&nbsp;19,95 en is €&nbsp;14,42 voor mij. <a class="link" href="open.html#prijs">Bekijk beide naast elkaar <span aria-hidden="true">→</span></a></p>
+          <p class="klein" style="margin-top:36px">Bij 2 pucks betaal je €&nbsp;19,95 en is €&nbsp;14,32 voor mij. <a class="link" href="open.html#prijs">Bekijk beide naast elkaar <span aria-hidden="true">→</span></a></p>
         </div>
 
         <div class="open-deel op">
@@ -300,7 +293,9 @@
         <div class="open-deel op">
           <h3>De code</h3>
           <p>Elke Android-app moet vooraf zeggen wat hij mag. Bij Duimrust is dat dit:</p>
-          <figure class="code">
+          <details class="meer">
+            <summary>Laat de code zien</summary>
+            <figure class="code">
 <pre><code><span class="c">&lt;!-- AndroidManifest.xml --&gt;</span>
 &lt;uses-permission android:name=
   "android.permission.<b>NFC</b>" /&gt;
@@ -310,6 +305,7 @@
 <span class="c">&lt;!-- geen INTERNET --&gt;</span></code></pre>
             <figcaption>NFC: om je puck te lezen. Trillen: zodat je een tik voelt. Internet: staat er niet in.</figcaption>
           </figure>
+          </details>
           <p class="klein" style="margin-top:14px">De volledige code zet ik uiterlijk bij de eerste drop openbaar op GitHub.</p>
         </div>
       </div>
@@ -452,7 +448,7 @@
 
           <p class="prijs-uitleg" style="margin:0 0 4px">Verwachte prijs</p>
           <p class="prijs-groot"><b>€&nbsp;14,95</b> <span class="anker">In de winkel al gauw €&nbsp;50</span></p>
-          <p class="prijs-duo"><strong>2 voor €&nbsp;19,95.</strong> Eén thuis en één op je werk of school.</p>
+          <p class="prijs-duo"><strong>2 voor €&nbsp;19,95.</strong> Eén voor jou, één voor je partner.</p>
           <p class="prijs-uitleg">Inclusief verzending in Nederland. Geen abonnement.</p>
 
           <dl class="feiten">

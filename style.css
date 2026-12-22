@@ -36,7 +36,7 @@
   --puck-mid: #A9ABAA;
   --puck-donker: #8C8E8D;
 
-  --r: 10px;
+  --r: 3px;
   --breed: 1160px;
   --rand: max(20px, env(safe-area-inset-left));
   --pad: clamp(72px, 10vw, 128px);
@@ -631,3 +631,20 @@ a, summary, button { -webkit-tap-highlight-color: transparent; }
   .scherm-a { opacity: 1; }
   .scherm-b, .toast, .toast-pauze { opacity: 0; }
 }
+
+/* Strakker (22 december 2026, door Ezra goedgekeurd): geen schaduw, geen oranje schuin woord, minder lucht op mobiel */
+.drop { border-radius: 0; box-shadow: none; border-top: 3px solid var(--ink); }
+.held-tekst h1 em { color: inherit; transform: none; font-variation-settings: "SOFT" 50, "WONK" 0; font-weight: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .12em; }
+.meter::before { box-shadow: none; }
+.meer summary { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
+.herkenbaar .foto { margin: 28px 0 36px; }
+@media (min-width: 900px) {
+  .herkenbaar .binnen { grid-template-rows: auto 1fr; gap: 28px 72px; }
+  .herkenbaar .op:first-child, .herkenbaar .tijdlijn { grid-column: 1; }
+  .herkenbaar .foto { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .hoe .binnen { display: block; }
+  .hoe .stappen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hoe .stappen li { grid-template-columns: 1fr; align-content: start; border-top: 2px solid var(--ink); }
+  .hoe .stappen .groot-getal { grid-row: auto; margin-bottom: .2em; }
+}
+@media (max-width: 700px) { :root { --pad: 52px; } .foto img { aspect-ratio: 1; } }
