@@ -23,17 +23,16 @@
   }
 
   // EÉN REGEL VOOR ALLES WAT BEWEEGT (infaden, lijstjes, bon, meters, aankomst bij 12 m):
-  // een animatie speelt pas opnieuw als het blok helemaal onder je scherm is verdwenen,
-  // dus als je echt bent teruggescrold. Een beetje heen en weer scrollen speelt niets opnieuw af.
+  // een animatie speelt opnieuw zodra dat ene onderdeel (een stap, een regel, een tekening) onder je scherm
+  // is weggescrold. Wat nog in beeld staat, verspringt dus nooit.
   // Wat boven je scherm verdwijnt, blijft gewoon staan.
   var resetKijker = 'IntersectionObserver' in window && new IntersectionObserver(function (items) {
     items.forEach(function (i) {
-      var onder = i.rootBounds ? i.rootBounds.bottom : window.innerHeight;
-      if (!i.isIntersecting && i.boundingClientRect.top >= onder - 1 && i.target._opnieuw) {
+      if (!i.isIntersecting && i.boundingClientRect.top > 0 && i.target._opnieuw) {
         i.target._opnieuw.forEach(function (fn) { fn(); });
       }
     });
-  });
+  }, { rootMargin: '100000px 0px 0px 0px' }); // alles boven het scherm telt als "in beeld": zo mist snel terugscrollen niets
   function opnieuw(el, fn) {
     if (!resetKijker || !el) return;
     (el._opnieuw = el._opnieuw || []).push(fn);
@@ -125,18 +124,27 @@
     // Lijstjes (stappen, tijdlijn, vragen, wel/niet) komen één voor één binnen.
     document.querySelectorAll('.stappen.op, .tijdlijn.op, .vragen.op, .wel-niet.op').forEach(function (rij) {
       rij.classList.add('rij');
-      [].forEach.call(rij.children, function (kind, i) { kind.style.setProperty('--i', i); });
     });
     var tekenaar = new IntersectionObserver(function (items) {
-      items.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add('getekend'); tekenaar.unobserve(i.target); } });
+      items.forEach(function (i) { if (i.isIntersecting) i.target.classList.add('getekend'); });
     }, { threshold: 0.8 });
-    document.querySelectorAll('.stap-beeld').forEach(function (s) { tekenaar.observe(s); });
+    document.querySelectorAll('.stap-beeld').forEach(function (s) {
+      tekenaar.observe(s);
+      opnieuw(s, function () { s.classList.remove('getekend'); });
+    });
     var kijker = new IntersectionObserver(function (items) {
-      items.forEach(function (i) { if (i.isIntersecting) i.target.classList.add('zien'); });
+      var n = 0; // wat tegelijk in beeld komt, volgt elkaar kort op
+      items.forEach(function (i) {
+        if (!i.isIntersecting || i.target.classList.contains('zien')) return;
+        i.target.style.setProperty('--i', n++);
+        i.target.classList.add('zien');
+      });
     }, { rootMargin: '0px 0px -8% 0px' });
     blokken.forEach(function (b) {
-      kijker.observe(b);
-      opnieuw(b, function () { b.classList.remove('zien'); });
+      (b.classList.contains('rij') ? [].slice.call(b.children) : [b]).forEach(function (deel) {
+        kijker.observe(deel);
+        opnieuw(deel, function () { deel.classList.remove('zien'); });
+      });
     });
 
     // De bon print opnieuw volgens dezelfde regel. We kijken naar het blok eromheen,
