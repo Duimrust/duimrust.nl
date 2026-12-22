@@ -680,7 +680,7 @@ a, summary, button { -webkit-tap-highlight-color: transparent; }
 /* Tekeningen in de stappen; de weg en de tijd tekenen zichzelf zodra je ze ziet (site.js zet .getekend). */
 .stap-beeld { grid-column: 2; display: block; width: 100%; max-width: 300px; height: auto; margin-top: 22px; }
 .stap-beeld .trek { stroke-dasharray: 100; }
-.js .stap-beeld .trek { stroke-dashoffset: 100; }
+.js .stap-beeld .trek { stroke-dashoffset: 100; transition: stroke-dashoffset .35s ease; } /* terug: snel, vooruit: rustig */
 .js .stap-beeld.getekend .trek { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s .35s var(--zacht); }
 @media (prefers-reduced-motion: reduce) { .js .stap-beeld .trek { stroke-dashoffset: 0; } }
 

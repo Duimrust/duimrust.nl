@@ -39,6 +39,18 @@
     resetKijker.observe(el);
   }
 
+  // Wat zichzelf tekent (de weg en de ring in de stappen, de bon, de puck bij 12 m) hoeft niet helemaal uit beeld:
+  // zodra je zo ver terugscrolt dat de bovenkant in het onderste stukje (12%) van je scherm zakt, gaat het terug
+  // naar het begin. Zo werkt het op een groot scherm net zo als op een telefoon.
+  var lijnKijker = 'IntersectionObserver' in window && new IntersectionObserver(function (items) {
+    items.forEach(function (i) { if (!i.isIntersecting && i.boundingClientRect.top > 0) i.target._terug(); });
+  }, { rootMargin: '100000px 0px -12% 0px' });
+  function terugBijLijn(el, fn) {
+    if (!lijnKijker || !el) return;
+    el._terug = fn;
+    lijnKijker.observe(el);
+  }
+
   // Trillen (alleen Android/Chrome). Pas na een eerste tik op de pagina; anders weigert de browser het toch.
   // Hooguit één keer per 3 seconden, zodat snel op en neer scrollen geen trilfeest wordt.
   var laatsteTril = 0;
@@ -127,10 +139,10 @@
     });
     var tekenaar = new IntersectionObserver(function (items) {
       items.forEach(function (i) { if (i.isIntersecting) i.target.classList.add('getekend'); });
-    }, { threshold: 0.8 });
+    }, { rootMargin: '100000px 0px -20% 0px', threshold: 0.9 });
     document.querySelectorAll('.stap-beeld').forEach(function (s) {
       tekenaar.observe(s);
-      opnieuw(s, function () { s.classList.remove('getekend'); });
+      terugBijLijn(s, function () { s.classList.remove('getekend'); });
     });
     var kijker = new IntersectionObserver(function (items) {
       var n = 0; // wat tegelijk in beeld komt, volgt elkaar kort op
@@ -151,9 +163,9 @@
     // want de bon zelf staat tijdens het printen nog "in de sleuf".
     document.querySelectorAll('.bon').forEach(function (bon) {
       new IntersectionObserver(function (items) {
-        items.forEach(function (i) { if (i.intersectionRatio >= 0.3) bon.classList.add('print'); });
-      }, { threshold: [0, 0.3] }).observe(bon.parentElement);
-      opnieuw(bon.parentElement, function () { bon.classList.remove('print'); });
+        items.forEach(function (i) { if (i.intersectionRatio >= 0.1) bon.classList.add('print'); });
+      }, { rootMargin: '0px 0px -20% 0px', threshold: [0, 0.1, 0.3] }).observe(bon.parentElement);
+      terugBijLijn(bon.parentElement, function () { bon.classList.remove('print'); });
     });
   }
 
@@ -167,8 +179,7 @@
     var themaKleur = document.querySelector('meta[name="theme-color"]');
     var huidig = 0, gepland = false;
     // Aankomst bij je puck (de afbeelding in de bestelkaart): golven, opwippen en een zachte golf in
-    // je hand. Speelt als de puck voor de helft in beeld komt. Opnieuw volgens de vaste regel: pas als
-    // de puck helemaal onder je scherm is geweest. Op een telefoon is dat ongeveer één scherm terug.
+    // je hand. Speelt als de puck voor de helft in beeld komt, en opnieuw na terugscrollen (terugBijLijn).
     var drop = document.querySelector('.drop');
     var dropBeeld = drop && drop.querySelector('.drop-beeld');
     if (dropBeeld && 'IntersectionObserver' in window) {
@@ -182,7 +193,7 @@
           }
         });
       }, { threshold: [0, 0.5] }).observe(dropBeeld);
-      opnieuw(dropBeeld, function () { klaar = true; drop.classList.remove('aangekomen'); });
+      terugBijLijn(dropBeeld, function () { klaar = true; drop.classList.remove('aangekomen'); });
     }
     // Het getal zelf blijft staan: optellen liet het even terugspringen (7 → 5 → 6 → 7).
     meters.forEach(function (m) {
