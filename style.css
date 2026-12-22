@@ -236,7 +236,6 @@ h1 { font-size: clamp(2.75rem, 11vw, 5.9rem); line-height: .98; letter-spacing: 
   color: var(--stil); font-size: .88rem; position: relative;
 }
 .foto-plek span { background: var(--papier); color: #47506A; padding: 6px 12px; border-radius: 4px; }
-.foto-breed { display: block; width: 100%; height: auto; border-radius: var(--r); margin: 18px 0; }
 .foto figcaption { font-size: .92rem; color: var(--stil); margin-top: 12px; }
 
 /* ---------- 7 m: open boek ---------- */
@@ -306,6 +305,7 @@ h1 { font-size: clamp(2.75rem, 11vw, 5.9rem); line-height: .98; letter-spacing: 
 
 /* ---------- 11 m: vragen ---------- */
 .vragen { max-width: 780px; margin-top: 36px; }
+.meer-vragen { margin: 24px 0 0; }
 details { border-bottom: 1px solid var(--lijn); }
 details:first-of-type { border-top: 1px solid var(--lijn); }
 summary { cursor: pointer; list-style: none; padding: 20px 44px 20px 0; font-weight: 600; font-size: 1.08rem; position: relative; min-height: 44px; }
@@ -686,3 +686,21 @@ a, summary, button { -webkit-tap-highlight-color: transparent; }
 
 /* Het licht op de puck schuift een beetje mee met je muis (site.js), net als in de app met je telefoon. */
 .glans { transform: translate(calc(var(--lx, 0) * 1px), calc(var(--ly, 0) * 1px)); transition: transform .9s var(--zacht); }
+
+/* ---------- Tekstpagina's in dezelfde stijl als de homepagina ---------- */
+.omlijst { padding: 10px 10px 0; background: var(--papier); border: 1px solid var(--lijn); border-radius: 28px; margin: 36px 0 0; }
+.omlijst .lijst { display: block; overflow: hidden; border-radius: 18px; }
+.foto.omlijst img { aspect-ratio: 4 / 3; object-position: 50% 32%; }
+.omlijst figcaption { padding: 0 10px 16px; }
+.tekst > h2 { margin: 1.5em 0 .6em; padding-top: 1.3em; border-top: 1px solid var(--lijn); }
+.tekst > ul:not([class]), .tekst > ol:not([class]) { list-style: none; padding: 0; margin: 18px 0; }
+.tekst > ul:not([class]) > li { position: relative; padding-left: 24px; }
+.tekst > ul:not([class]) > li + li { margin-top: 12px; }
+.tekst > ul:not([class]) > li::before { content: ""; position: absolute; left: 2px; top: .58em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.tekst > ol:not([class]) { counter-reset: stap; }
+.tekst > ol:not([class]) > li { counter-increment: stap; position: relative; margin: 0; padding: 18px 0 18px 64px; min-height: 84px; }
+.tekst > ol:not([class]) > li + li { border-top: 1px solid var(--lijn); }
+.tekst > ol:not([class]) > li::before { content: counter(stap); position: absolute; left: 4px; top: 12px; font: 400 2.9rem/1 "Fraunces", Georgia, serif; color: var(--accent-tekst); }
+.tekst > ol:not([class]) > li > strong:first-child { display: block; font: 600 1.3rem/1.3 "Fraunces", Georgia, serif; margin-bottom: 4px; }
+.tekst .tabel-wrap { background: var(--papier); border: 1px solid var(--lijn); border-radius: 24px; padding: 14px 24px; margin: 24px 0; }
+@media (max-width: 700px) { .tekst .tabel-wrap { padding: 8px 18px; } .tekst > ol:not([class]) > li { padding-left: 52px; } }
