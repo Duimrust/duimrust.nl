@@ -102,7 +102,7 @@
       document.querySelector('.held').addEventListener('pointermove', function (e) {
         var r = held.getBoundingClientRect();
         var x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 600));
-        var y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height * .76) / 500));
+        var y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height * .86) / 500));
         glans.style.setProperty('--lx', (68 + x * 95).toFixed(0));
         glans.style.setProperty('--ly', (y * 16).toFixed(0));
       }, { passive: true });
