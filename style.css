@@ -226,7 +226,7 @@ h1 { font-size: clamp(2.75rem, 11vw, 5.9rem); line-height: .98; letter-spacing: 
 .verder { margin-top: 30px; }
 
 .foto { margin: 48px 0 0; }
-.foto img, .foto-plek { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); }
+.foto img, .foto-plek { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); }
 .foto-plek {
   background:
     radial-gradient(ellipse 40% 9% at 50% 76%, rgba(23,32,51,.16), transparent 70%),
@@ -235,6 +235,7 @@ h1 { font-size: clamp(2.75rem, 11vw, 5.9rem); line-height: .98; letter-spacing: 
   color: var(--stil); font-size: .88rem; position: relative;
 }
 .foto-plek span { background: var(--papier); color: #47506A; padding: 6px 12px; border-radius: 4px; }
+.foto-breed { display: block; width: 100%; height: auto; border-radius: var(--r); margin: 18px 0; }
 .foto figcaption { font-size: .92rem; color: var(--stil); margin-top: 12px; }
 
 /* ---------- 7 m: open boek ---------- */
