@@ -129,6 +129,18 @@
     });
   }
 
+  // De foto van de puck omdraaien: bovenkant en onderkant liggen precies op elkaar.
+  document.querySelectorAll('.js-draai').forEach(function (f) {
+    var knop = f.querySelector('.draai-knop'), fotos = f.querySelectorAll('img');
+    function zet(om) {
+      f.classList.toggle('om', om);
+      fotos[0].setAttribute('aria-hidden', String(om)); fotos[1].setAttribute('aria-hidden', String(!om));
+      knop.textContent = om ? 'Draai terug' : 'Draai hem om';
+    }
+    zet(false); knop.hidden = false;
+    knop.addEventListener('click', function () { zet(!f.classList.contains('om')); });
+  });
+
   // Rustig infaden van blokken (één beweging, uit bij "minder beweging").
   var blokken = document.querySelectorAll('.op');
   if ('IntersectionObserver' in window && !rustig && blokken.length) {

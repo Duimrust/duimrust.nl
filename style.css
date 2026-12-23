@@ -3,11 +3,11 @@
            met een stippellijn als route. Onderaan ligt de puck: daar bestel je hem.
    STEM:   rustig, eerlijk, kort. Eén bestelknop per scherm, nooit meer.
    KLEUR:  palet 2, nacht en oranje. Alleen aanpassen bij :root.
-   LETTER: Fraunces (zelf gehost) voor koppen en grote cijfers, de systeemletter voor tekst. */
+   LETTER: Barlow (zelf gehost) voor koppen en grote cijfers, de systeemletter voor tekst. */
 
 @font-face {
-  font-family: "Fraunces";
-  src: url("fonts/fraunces.woff2") format("woff2"); /* klein gemaakt met _bron/maak-lettertype.py */
+  font-family: "Barlow";
+  src: url("fonts/barlow.woff2") format("woff2"); /* klein gemaakt met _bron/maak-lettertype.py */
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -68,7 +68,7 @@ body {
 }
 
 h1, h2, h3, .logo, .groot-getal, .meter b, .tijd, .woordmerk, .zin {
-  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-family: "Barlow", "Bahnschrift", "DIN Alternate", sans-serif;
   font-optical-sizing: auto;
   font-variation-settings: "SOFT" 50, "WONK" 0;
   font-weight: 500;
@@ -261,7 +261,7 @@ h1 { font-size: clamp(2.75rem, 11vw, 5.9rem); line-height: .98; letter-spacing: 
   transform: rotate(-1.2deg);
   box-shadow: 0 20px 40px -20px rgba(0,0,0,.5);
 }
-.bon-kop { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; text-align: center; margin: 0 0 4px; }
+.bon-kop { font-family: "Barlow", "Bahnschrift", "DIN Alternate", sans-serif; font-size: 1.25rem; text-align: center; margin: 0 0 4px; }
 .bon-sub { text-align: center; font-size: .78rem; color: #5A6380; margin: 0 0 16px; }
 .bon table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .bon th, .bon td { padding: 7px 0; font-weight: 400; text-align: left; border-bottom: 1px dashed #C9D0DD; }
@@ -289,7 +289,7 @@ h1 { font-size: clamp(2.75rem, 11vw, 5.9rem); line-height: .98; letter-spacing: 
 /* ---------- Ezra ---------- */
 .ezra { display: grid; gap: 24px; align-items: center; margin: 0; }
 .ezra blockquote { margin: 0; }
-.ezra blockquote p { font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto; font-variation-settings: "SOFT" 100; font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 1.25; letter-spacing: -.015em; margin-bottom: .6em; }
+.ezra blockquote p { font-family: "Barlow", "Bahnschrift", "DIN Alternate", sans-serif; font-optical-sizing: auto; font-variation-settings: "SOFT" 100; font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 1.25; letter-spacing: -.015em; margin-bottom: .6em; }
 .ezra footer { color: var(--stil); font-size: .95rem; }
 .portret { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--vlak); display: grid; place-items: center; font-size: .72rem; color: var(--stil); text-align: center; padding: 10px; }
 
@@ -325,7 +325,7 @@ details > div p:last-child { margin: 0; }
 .drop h2 { font-size: clamp(2rem, 6vw, 2.8rem); margin-bottom: .2em; }
 .drop .ondertitel { color: #47506A; margin-bottom: 20px; }
 .prijs-groot { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 4px; }
-.prijs-groot b { font-family: "Fraunces", Georgia, serif; font-size: 3rem; font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+.prijs-groot b { font-family: "Barlow", "Bahnschrift", "DIN Alternate", sans-serif; font-size: 3rem; font-weight: 500; letter-spacing: -.03em; line-height: 1; }
 .prijs-groot .anker { color: #5A6380; font-size: 1rem; }
 .prijs-uitleg { font-size: .9rem; color: #47506A; margin-bottom: 22px; }
 .prijs-duo { font-size: 1rem; margin: 6px 0 4px; }
@@ -378,7 +378,7 @@ details > div p:last-child { margin: 0; }
 .formulier-voorbeeld { border: 1px dashed var(--stil); border-radius: var(--r); padding: 20px 22px; font-size: .95rem; white-space: pre-line; color: var(--ink); }
 .genummerd { counter-reset: s; list-style: none; padding: 0 !important; }
 .genummerd > li { counter-increment: s; position: relative; padding: 18px 0 18px 58px; border-top: 1px solid var(--lijn); margin: 0 !important; }
-.genummerd > li::before { content: counter(s); position: absolute; left: 0; top: 10px; font-family: "Fraunces", Georgia, serif; font-size: 2.4rem; line-height: 1; color: var(--accent-groot); }
+.genummerd > li::before { content: counter(s); position: absolute; left: 0; top: 10px; font-family: "Barlow", "Bahnschrift", "DIN Alternate", sans-serif; font-size: 2.4rem; line-height: 1; color: var(--accent-groot); }
 .genummerd h3 { margin: 0 0 .3em; }
 .genummerd p { margin: 0; }
 .tabel-wrap { overflow-x: auto; margin: 16px 0; }
@@ -511,7 +511,7 @@ html, body, .kop { transition: background-color 1.2s ease, border-color .2s; }
   100% { box-shadow: 0 0 0 16px rgba(229, 112, 58, 0); }
 }
 
-.kop-meter { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1rem; color: var(--accent-tekst); white-space: nowrap; flex: none; opacity: 0; transition: opacity .4s ease; font-variant-numeric: tabular-nums; }
+.kop-meter { font-family: "Barlow", "Bahnschrift", "DIN Alternate", sans-serif; font-weight: 600; font-size: 1rem; color: var(--accent-tekst); white-space: nowrap; flex: none; opacity: 0; transition: opacity .4s ease; font-variant-numeric: tabular-nums; }
 .kop-meter:not(:empty) { opacity: 1; }
 /* Het getal in de kop schuift mee: omhoog als je verder loopt, omlaag als je teruggaat. */
 .kop-meter.vooruit { animation: meter-op .32s cubic-bezier(.2,.8,.2,1); }
@@ -700,7 +700,51 @@ a, summary, button { -webkit-tap-highlight-color: transparent; }
 .tekst > ol:not([class]) { counter-reset: stap; }
 .tekst > ol:not([class]) > li { counter-increment: stap; position: relative; margin: 0; padding: 18px 0 18px 64px; min-height: 84px; }
 .tekst > ol:not([class]) > li + li { border-top: 1px solid var(--lijn); }
-.tekst > ol:not([class]) > li::before { content: counter(stap); position: absolute; left: 4px; top: 12px; font: 400 2.9rem/1 "Fraunces", Georgia, serif; color: var(--accent-tekst); }
-.tekst > ol:not([class]) > li > strong:first-child { display: block; font: 600 1.3rem/1.3 "Fraunces", Georgia, serif; margin-bottom: 4px; }
+.tekst > ol:not([class]) > li::before { content: counter(stap); position: absolute; left: 4px; top: 12px; font: 400 2.9rem/1 "Barlow", "Bahnschrift", "DIN Alternate", sans-serif; color: var(--accent-tekst); }
+.tekst > ol:not([class]) > li > strong:first-child { display: block; font: 600 1.3rem/1.3 "Barlow", "Bahnschrift", "DIN Alternate", sans-serif; margin-bottom: 4px; }
 .tekst .tabel-wrap { background: var(--papier); border: 1px solid var(--lijn); border-radius: 24px; padding: 14px 24px; margin: 24px 0; }
 @media (max-width: 700px) { .tekst .tabel-wrap { padding: 8px 18px; } .tekst > ol:not([class]) > li { padding-left: 52px; } }
+
+/* ---------- Echte foto's: ronde hoeken, een wit randje en een zachte schaduw, zoals een afdruk ---------- */
+.fotorand, .herkenbaar .foto .lijst { display: block; position: relative; overflow: hidden; background: #fff; border: 8px solid #fff; border-radius: 34px; box-shadow: 0 1px 2px rgba(23, 32, 51, .10), 0 22px 50px -18px rgba(23, 32, 51, .32); }
+.fotorand img, .herkenbaar .foto img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 26px; }
+.herkenbaar .foto { padding: 0; background: none; border: 0; border-radius: 0; }
+.herkenbaar .foto img { aspect-ratio: 5 / 6; object-position: 50% 70%; }
+.herkenbaar .foto figcaption { padding: 4px 10px 0; }
+.draai-foto { position: relative; width: 100%; }
+.draai-foto .fotorand img { aspect-ratio: 1 / 1.04; }
+.draai-foto .onder { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
+.draai-foto.om .onder { opacity: 1; }
+.draai-knop { position: absolute; left: 26px; bottom: 26px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: #fff; color: #172033; font: inherit; font-weight: 600; cursor: pointer; }
+.draai-knop:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .draai-foto .onder { transition: none; } }
+/* Stevigere, rustigere letters: minder sierlijk en minder krap */
+h1, h2, h3, .held-tekst h1 em { font-optical-sizing: none; font-variation-settings: "opsz" 18, "SOFT" 100, "WONK" 0; font-weight: 600; letter-spacing: -.02em; }
+h1 { font-size: clamp(2.5rem, 10vw, 4.4rem); line-height: 1.06; }
+/* Bovenaan geen labeltje en geen bolletjes */
+.held .meter { display: none; }
+.zekerheid { display: block; line-height: 1.7; }
+.zekerheid li { display: block; }
+.zekerheid li::before { content: none; }
+/* Stappen onder elkaar met een lijn ertussen, geen kaarten */
+.hoe .stappen { grid-auto-rows: auto; gap: 0; }
+.hoe .stappen li { position: static; min-height: 0; padding: 30px 0 34px; background: none; border: 0; border-top: 1px solid var(--lijn); border-radius: 0; box-shadow: none; }
+.hoe .stappen li:first-child { border-top: 0; padding-top: 0; }
+
+/* ---------- Zes punten (23 december 2026, akkoord van Ezra) ---------- */
+/* 1. Strak lettertype en geen creme */
+h1, h2, h3, .logo { font-variation-settings: normal; letter-spacing: -.005em; word-spacing: .08em; }
+.held-tekst h1 em { font-variation-settings: normal; font-style: normal; }
+h1 { max-width: 14ch; }
+html[data-m] { --bg: #EDEFF3; }
+/* 2. Op losse pagina's geen labeltje boven de kop */
+.pagina-kop .meter { display: none; }
+/* 3. Blokken staan er gewoon */
+.js .op, .js .op.zien, .js .op.rij > *, .js .op.rij > .zien { opacity: 1; transform: none; transition: none; }
+.held-tekst > *, .pagina-kop .binnen > *, .held-beeld { animation: none; }
+/* 6. Eén ronding, schaduw alleen bij foto's */
+:root { --r: 20px; }
+.knop, .drop, .code, .omlijst, .omlijst .lijst, .foto img, .tekst .tabel-wrap, .kopie-melding, .draai-knop { border-radius: var(--r); }
+.drop, .bon { box-shadow: none !important; }
+.fotorand, .herkenbaar .foto .lijst { border-radius: calc(var(--r) + 8px); }
+.fotorand img, .herkenbaar .foto img { border-radius: var(--r); }

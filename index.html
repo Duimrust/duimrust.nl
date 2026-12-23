@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Wil je scrollen? Loop eerst naar je puck. Met het logo van Duimrust.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <link rel="alternate" hreflang="nl" href="https://duimrust.nl/">
@@ -50,7 +50,7 @@
   <section class="held" aria-labelledby="kop-held">
     <div class="binnen">
       <div class="held-tekst">
-        <p class="meter"><b>0 m</b> Start. Je puck ligt 12 m verderop.</p>
+        <p class="meter"><b>0 m</b></p>
         <h1 id="kop-held">Wil je scrollen? <em>Loop</em> eerst naar je puck.</h1>
         <p class="intro">Met deze app-blokkeerpuck blijven de apps die jij kiest dicht, tot je naar je puck loopt. <strong>Meestal blijf je gewoon zitten.</strong></p>
         <div class="held-actie">
@@ -64,152 +64,13 @@
         </ul>
       </div>
 
-      <figure class="held-beeld">
-        <svg viewBox="0 0 480 560" role="img" aria-label="Een Android-telefoon tikt op een grijze puck met een oranje ring. Eerst staat het blokscherm van Duimrust open. Na een tik volgt de melding 15 minuten pauze en ga je naar het startscherm, waar je Instagram opent. Na een tweede tik volgt de melding Duimrust staat weer aan en staat het blokscherm er weer.">
-          <defs>
-            <linearGradient id="puck-zij" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#696C6E"/><stop offset=".24" stop-color="#A9ACAE"/><stop offset=".55" stop-color="#808385"/><stop offset="1" stop-color="#55585A"/></linearGradient>
-            <linearGradient id="puck-rand" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#D3D6D8"/><stop offset=".45" stop-color="#9FA2A4"/><stop offset="1" stop-color="#6F7274"/></linearGradient>
-            <linearGradient id="puck-top" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C6C9CB"/><stop offset="1" stop-color="#A1A4A6"/></linearGradient>
-            <linearGradient id="puck-ring" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFAB78"/><stop offset="1" stop-color="#EE8A54"/></linearGradient>
-            <radialGradient id="puck-glans"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-            <radialGradient id="puck-schaduw"><stop offset=".55" stop-color="#172033" stop-opacity=".26"/><stop offset="1" stop-color="#172033" stop-opacity="0"/></radialGradient>
-          </defs>
-          <g transform="translate(240 482) scale(.62) translate(-240 -372)">
-          <ellipse class="schaduw" cx="246" cy="446" rx="206" ry="38" fill="url(#puck-schaduw)"/>
-          <g class="golven" fill="none" stroke="#E5703A" stroke-width="2.5">
-            <ellipse class="golf" cx="240" cy="372" rx="170" ry="50"/>
-            <ellipse class="golf twee" cx="240" cy="372" rx="170" ry="50"/>
-          </g>
-          <path d="M70 385.5v40.9a170 50 0 0 0 340 0v-40.9z" fill="url(#puck-zij)"/>
-          <path d="M406.5 398.8L403.9 402.1V435.3L406.5 432.1zM399.1 406.4L394.8 409.4V442.7L399.1 439.6zM387.8 413.5L381.9 416.3V449.6L387.8 446.7zM372.9 420.0L365.5 422.5V455.8L372.9 453.2zM354.6 425.7L346.1 427.9V461.1L354.6 459.0zM333.6 430.5L324.0 432.3V465.5L333.6 463.8zM310.2 434.3L299.8 435.6V468.8L310.2 467.6zM285.1 437.0L274.2 437.8V471.0L285.1 470.2zM258.9 438.5L247.7 438.7V472.0L258.9 471.7zM232.3 438.7L221.1 438.5V471.7L232.3 472.0zM205.8 437.8L194.9 437.0V470.2L205.8 471.0zM180.2 435.6L169.8 434.3V467.6L180.2 468.8zM156.0 432.3L146.4 430.5V463.8L156.0 465.5zM133.9 427.9L125.4 425.7V459.0L133.9 461.1zM114.5 422.5L107.1 420.0V453.2L114.5 455.8zM98.1 416.3L92.2 413.5V446.7L98.1 449.6zM85.2 409.4L80.9 406.4V439.6L85.2 442.7zM76.1 402.1L73.5 398.8V432.1L76.1 435.3z" fill="#5F6163"/>
-          <ellipse cx="240" cy="385.5" rx="170" ry="50" fill="url(#puck-zij)"/>
-          <ellipse cx="240" cy="380.1" rx="168.9" ry="49.7" fill="url(#puck-rand)"/>
-          <ellipse cx="240" cy="375.8" rx="166.6" ry="49" fill="url(#puck-rand)"/>
-          <ellipse cx="240" cy="372" rx="162.6" ry="47.8" fill="url(#puck-top)"/>
-          <ellipse cx="240" cy="372" rx="92.1" ry="27.1" fill="url(#puck-ring)"/>
-          <ellipse cx="240" cy="372" rx="37.7" ry="11.1" fill="url(#puck-top)"/>
-          <g fill="none" stroke="#000" stroke-opacity=".055" stroke-width=".8"><ellipse cx="240" cy="372" rx="16.3" ry="4.8"/><ellipse cx="240" cy="372" rx="27.6" ry="8.1"/><ellipse cx="240" cy="372" rx="48.8" ry="14.3"/><ellipse cx="240" cy="372" rx="60.2" ry="17.7"/><ellipse cx="240" cy="372" rx="71.5" ry="21.0"/><ellipse cx="240" cy="372" rx="82.9" ry="24.4"/><ellipse cx="240" cy="372" rx="102.4" ry="30.1"/><ellipse cx="240" cy="372" rx="113.8" ry="33.5"/><ellipse cx="240" cy="372" rx="125.2" ry="36.8"/><ellipse cx="240" cy="372" rx="136.6" ry="40.2"/><ellipse cx="240" cy="372" rx="148.0" ry="43.5"/><ellipse cx="240" cy="372" rx="156.1" ry="45.9"/></g>
-          <g fill="none" stroke="#502410" stroke-opacity=".28" stroke-width=".9"><ellipse cx="240" cy="372" rx="92.1" ry="27.1"/><ellipse cx="240" cy="372" rx="37.7" ry="11.1"/></g>
-          <clipPath id="puck-a"><ellipse cx="240" cy="372" rx="162.6" ry="47.8"/></clipPath><g clip-path="url(#puck-a)"><ellipse class="glans" cx="172" cy="355" rx="122" ry="45" fill="url(#puck-glans)"/></g>
-          </g>
-          <g transform="translate(240 452) scale(1.42) translate(-240 -324)">
-          <g class="telefoon">
-            <g transform="rotate(-7 240 180)">
-              <rect x="309" y="78" width="5" height="36" rx="1.8" fill="#0F1626"/>
-              <rect x="309" y="126" width="5" height="21" rx="1.8" fill="#0F1626"/>
-              <rect x="168.5" y="24.5" width="143" height="291" rx="15" fill="#0A0E17"/><rect x="169" y="25" width="142" height="290" rx="14.5" fill="none" stroke="#5B6880" stroke-opacity=".55"/>
-              <clipPath id="app-scherm"><rect width="360" height="758" rx="29"/></clipPath>
-              <g class="app" transform="translate(173 29) scale(.37222)" clip-path="url(#app-scherm)" font-family="Roboto, 'SamsungOne', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">
-                <g class="scherm-thuis">
-                  <defs>
-                    <linearGradient id="behang" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#A3A19D"/><stop offset="1" stop-color="#CDAD97"/></linearGradient>
-                  </defs>
-                  <rect width="360" height="758" fill="url(#behang)"/>
-                  <path d="M0 250c80-60 170-40 230 10s110 40 130 20v110c-60 40-140 20-200-30S40 300 0 330z" fill="#fff" opacity=".18"/>
-                  <rect x="20" y="96" width="320" height="104" rx="26" fill="#fff" opacity=".22"/>
-                  <rect x="40" y="122" width="96" height="22" rx="6" fill="#fff" opacity=".9"/>
-                  <rect x="40" y="156" width="150" height="9" rx="4.5" fill="#fff" opacity=".7"/>
-                  <rect x="40" y="174" width="110" height="9" rx="4.5" fill="#fff" opacity=".55"/>
-                  <g>
-                    <rect x="26" y="392" width="56" height="56" rx="17" fill="#C9705B"/><rect x="110" y="392" width="56" height="56" rx="17" fill="#6F8FB3"/>
-                    <rect x="194" y="392" width="56" height="56" rx="17" fill="#7FA37A"/><rect x="278" y="392" width="56" height="56" rx="17" fill="#D8B45C"/>
-                    <rect x="26" y="482" width="56" height="56" rx="17" fill="#8E7DB3"/><rect x="110" y="482" width="56" height="56" rx="17" fill="#5E9E9A"/>
-                    <rect x="278" y="482" width="56" height="56" rx="17" fill="#B47A9C"/>
-                    <g fill="#fff" opacity=".85">
-                      <circle cx="54" cy="420" r="10"/><rect x="128" y="410" width="20" height="20" rx="5"/><circle cx="222" cy="420" r="10"/><rect x="296" y="410" width="20" height="20" rx="10"/>
-                      <rect x="44" y="510" width="20" height="20" rx="5"/><circle cx="138" cy="510" r="10"/><circle cx="306" cy="510" r="10"/>
-                    </g>
-                    <g fill="#fff" opacity=".75">
-                      <rect x="34" y="456" width="40" height="6" rx="3"/><rect x="118" y="456" width="40" height="6" rx="3"/><rect x="202" y="456" width="40" height="6" rx="3"/><rect x="286" y="456" width="40" height="6" rx="3"/>
-                      <rect x="34" y="546" width="40" height="6" rx="3"/><rect x="118" y="546" width="40" height="6" rx="3"/><rect x="202" y="546" width="40" height="6" rx="3"/><rect x="286" y="546" width="40" height="6" rx="3"/>
-                    </g>
-                    <g class="ig-icoon">
-                      <rect x="194" y="482" width="56" height="56" rx="17" fill="#E4DEE8"/>
-                      <rect x="208" y="497.75" width="28" height="24.5" rx="7" fill="none" stroke="#857C8E" stroke-width="3.1"/>
-                      <circle cx="222" cy="510" r="5.7" fill="none" stroke="#857C8E" stroke-width="3.1"/>
-                    </g>
-                  </g>
-                  <rect x="24" y="590" width="312" height="44" rx="22" fill="#fff" opacity=".28"/>
-                  <g>
-                    <rect x="26" y="664" width="56" height="56" rx="17" fill="#C4402B"/><rect x="110" y="664" width="56" height="56" rx="17" fill="#2F8553"/>
-                    <rect x="194" y="664" width="56" height="56" rx="17" fill="#EDEBE8"/><rect x="278" y="664" width="56" height="56" rx="17" fill="#3F74C4"/>
-                    <g fill="#fff" opacity=".9"><circle cx="54" cy="692" r="10"/><circle cx="138" cy="692" r="10"/><circle cx="222" cy="692" r="10" fill="#9A9A9A"/><rect x="296" y="682" width="20" height="20" rx="6"/></g>
-                  </g>
-                </g>
-
-                <g class="scherm-b">
-                  <rect width="360" height="758" fill="#0B0F13"/>
-                  <text x="16" y="90" text-anchor="start" font-size="23" font-weight="600" letter-spacing="-.3" fill="#F9F9F9">Instagram</text>
-                  <path d="M300 74c-3-4-10-3-10 3 0 5 10 11 10 11s10-6 10-11c0-6-7-7-10-3z" fill="none" stroke="#F9F9F9" stroke-width="2.2" stroke-linejoin="round"/>
-                  <path d="M326 72h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9l-6 5v-5h0a2 2 0 0 1-2-2v-10a3 3 0 0 1 3-3z" fill="none" stroke="#F9F9F9" stroke-width="2.2" stroke-linejoin="round"/>
-                  <g fill="#1C2126" stroke="#353B41" stroke-width="2.5">
-                    <circle cx="48" cy="140" r="30"/><circle cx="124" cy="140" r="30"/><circle cx="200" cy="140" r="30"/><circle cx="276" cy="140" r="30"/><circle cx="352" cy="140" r="30"/>
-                  </g>
-                  <g fill="#2A3036">
-                    <rect x="28" y="180" width="40" height="7" rx="3.5"/><rect x="104" y="180" width="40" height="7" rx="3.5"/><rect x="180" y="180" width="40" height="7" rx="3.5"/><rect x="256" y="180" width="40" height="7" rx="3.5"/>
-                  </g>
-                  <rect y="204" width="360" height="1" fill="#1F252B"/>
-                  <circle cx="34" cy="232" r="16" fill="#2A3036"/>
-                  <rect x="60" y="226" width="110" height="11" rx="5.5" fill="#30363C"/>
-                  <circle cx="330" cy="232" r="2" fill="#A8A8A8"/><circle cx="338" cy="232" r="2" fill="#A8A8A8"/><circle cx="322" cy="232" r="2" fill="#A8A8A8"/>
-                  <defs>
-                    <linearGradient id="foto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE3EA"/><stop offset="1" stop-color="#EFE6DA"/></linearGradient>
-                  </defs>
-                  <rect y="258" width="360" height="360" fill="url(#foto)"/>
-                  <circle cx="262" cy="350" r="34" fill="#F6EBDD"/>
-                  <path d="M0 560l90-90 70 60 60-50 140 110v38H0z" fill="#D5CEC4"/>
-                  <path d="M0 590l120-70 110 60 130-40v78H0z" fill="#C9C1B6"/>
-                  <g fill="none" stroke="#F9F9F9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-                    <path d="M28 640c-3-4-10-3-10 3 0 5 10 11 10 11s10-6 10-11c0-6-7-7-10-3z"/>
-                    <path d="M70 653a10 10 0 1 1 4-3l2 6z"/>
-                    <path d="M98 636l22 0-11 20-2-9z"/>
-                    <path d="M334 634h12v22l-6-5-6 5z"/>
-                  </g>
-                  <rect x="16" y="672" width="190" height="9" rx="4.5" fill="#2A3036"/>
-                  <rect x="16" y="690" width="270" height="9" rx="4.5" fill="#22282E"/>
-                </g>
-
-                <g class="scherm-a">
-                  <rect width="360" height="758" fill="#172033"/>
-                  <path d="M187.5 141.3L188.9 123.3M202.2 143.6L206.4 126.1M216.4 148.2L223.2 131.6M229.6 155.0L239.0 139.7M241.7 163.7L253.4 150.1M252.3 174.3L265.9 162.6M261.0 186.4L276.3 177.0M267.8 199.6L284.4 192.8M272.4 213.8L289.9 209.6M274.7 228.5L292.7 227.1M274.7 243.5L292.7 244.9M272.4 258.2L289.9 262.4M267.8 272.4L284.4 279.2M261.0 285.6L276.3 295.0M252.3 297.7L265.9 309.4M241.7 308.3L253.4 321.9M229.6 317.0L239.0 332.3M216.4 323.8L223.2 340.4M202.2 328.4L206.4 345.9M187.5 330.7L188.9 348.7M172.5 330.7L171.1 348.7M157.8 328.4L153.6 345.9M143.6 323.8L136.8 340.4M130.4 317.0L121.0 332.3M118.3 308.3L106.6 321.9M107.7 297.7L94.1 309.4M99.0 285.6L83.7 295.0M92.2 272.4L75.6 279.2M87.6 258.2L70.1 262.4M85.3 243.5L67.3 244.9M85.3 228.5L67.3 227.1M87.6 213.8L70.1 209.6M92.2 199.6L75.6 192.8M99.0 186.4L83.7 177.0M107.7 174.3L94.1 162.6M118.3 163.7L106.6 150.1M130.4 155.0L121.0 139.7M143.6 148.2L136.8 131.6M157.8 143.6L153.6 126.1M172.5 141.3L171.1 123.3" stroke="#F0834F" stroke-width="5.2" stroke-linecap="round"/>
-                  <rect x="136" y="192" width="88" height="88" rx="24" fill="#E4DEE8"/>
-                  <rect x="158" y="216.5" width="44" height="39" rx="11" fill="none" stroke="#857C8E" stroke-width="4.8"/>
-                  <circle cx="180" cy="236" r="9" fill="none" stroke="#857C8E" stroke-width="4.8"/>
-                  <g font-family="Fraunces, Georgia, serif" fill="#F3F4F7">
-                    <text x="180" y="414" font-size="36" font-weight="600" letter-spacing="-.4">Even geen</text>
-                    <text x="180" y="454" font-size="36" font-weight="600" letter-spacing="-.4">Instagram.</text>
-                    <text x="180" y="539" font-size="21">We hebben niet weinig tijd,</text><text x="180" y="566" font-size="21">we verspillen er veel.</text>
-                  </g>
-                  <text x="180" y="487" font-size="17" fill="#B9C0CF">Tik je puck voor 15 minuten pauze.</text><text x="180" y="593" font-size="15" fill="#B9C0CF">Seneca</text>
-                  <rect x="24" y="623" width="312" height="56" rx="28" fill="#F0834F"/>
-                  <text x="180" y="656.5" font-size="16" font-weight="600" fill="#172033">Naar startscherm</text>
-                  <text x="180" y="708" font-size="15" fill="#B9C0CF">Noodknop · nog 3 deze maand</text>
-                </g>
-
-                <text x="40" y="40" text-anchor="start" font-size="14" font-weight="500" fill="#F2F0EC">23:40</text>
-                <path d="M276 32.5a13.5 13.5 0 0 1 18 0l-9 9z" fill="#F2F0EC"/>
-                <rect x="300" y="29" width="22" height="12" rx="3" fill="none" stroke="#F2F0EC" stroke-width="1.6"/>
-                <rect x="302.5" y="31.5" width="13" height="7" rx="1.2" fill="#F2F0EC"/>
-                <rect x="323" y="33" width="2" height="4" rx="1" fill="#F2F0EC"/>
-
-                <g class="toast-pauze">
-                  <rect x="66.5" y="58" width="227" height="52" rx="26" fill="#172033" stroke="#34415E"/>
-                  <g transform="translate(94.5 84) scale(0.140)"><circle r="100" fill="#7E8183"/><circle r="96" fill="url(#puck-rand)"/><circle r="88" fill="url(#puck-top)"/><circle r="38.2" fill="none" stroke="url(#puck-ring)" stroke-width="32"/></g>
-                  <text x="120.5" y="90" text-anchor="start" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="600" textLength="151" fill="#F3F4F7">15 minuten pauze</text>
-                </g>
-                <g class="toast">
-                  <rect x="36.0" y="58" width="288" height="52" rx="26" fill="#172033" stroke="#34415E"/>
-                  <g transform="translate(64.0 84) scale(0.140)"><circle r="100" fill="#7E8183"/><circle r="96" fill="url(#puck-rand)"/><circle r="88" fill="url(#puck-top)"/><circle r="38.2" fill="none" stroke="url(#puck-ring)" stroke-width="32"/></g>
-                  <text x="90.0" y="90" text-anchor="start" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="600" textLength="212" fill="#F3F4F7">Duimrust staat weer aan</text>
-                </g>
-                <rect x="117" y="747" width="126" height="4" rx="2" fill="#fff" opacity=".38"/>
-              </g>
-              <circle cx="240" cy="42" r="3.8" fill="#000"/>
-            </g>
-          </g>
-          </g>
-        </svg>
-        <figcaption class="probeer js-probeer" hidden>Probeer het: tik op de puck.</figcaption>
+      <figure class="held-beeld draai-foto js-draai">
+        <span class="fotorand">
+          <img src="media/hand.jpg" alt="De bovenkant van de puck in mijn hand: grijs met een oranje ring" width="1300" height="1387" fetchpriority="high">
+          <img class="onder" src="media/onderkant.jpg" alt="De onderkant van de puck, met duimrust.nl en drie doorzichtige voetjes" width="1300" height="1387">
+        </span>
+        <button type="button" class="draai-knop" hidden>Draai hem om</button>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="puck-schaduw"><stop offset=".55" stop-color="#172033" stop-opacity=".26"/><stop offset="1" stop-color="#172033" stop-opacity="0"/></radialGradient></defs></svg>
       </figure>
     </div>
   </section>
@@ -217,13 +78,13 @@
   <section class="herkenbaar route eerste" aria-labelledby="kop-herkenbaar">
     <div class="binnen">
       <div class="op">
-        <p class="meter"><b>2 m</b> Herkenbaar?</p>
-        <h2 class="kop2" id="kop-herkenbaar">Wilskracht verliest. Een drempel niet.</h2>
-        <p class="lead">Een timer klik je weg. <strong>Opstaan doe je niet zomaar.</strong></p>
+        <p class="meter"><b>2 m</b></p>
+        <h2 class="kop2" id="kop-herkenbaar">Een timer klik je zo weg</h2>
+        <p class="lead">Naar je puck lopen doe je niet zomaar.</p>
       </div>
       <figure class="foto op">
-        <span class="lijst"><img src="media/prototype-4.jpg" alt="Prototype 4 van de Duimrust-puck: grijs met een oranje ring en ribbels aan de zijkant" loading="lazy" width="800" height="1000"></span>
-        <figcaption>Prototype 4, de beste tot nu toe.</figcaption>
+        <span class="lijst"><img src="media/vensterbank.jpg" alt="De Duimrust-puck op een vensterbank, naast twee plantjes" loading="lazy" width="1100" height="1331"></span>
+        <figcaption>De puck bij mij thuis, op de vensterbank.</figcaption>
       </figure>
       <ol class="tijdlijn op" aria-label="Zo voelt de drempel">
         <li><span class="tijd">23:40</span><p>Je ligt in bed. Je duim gaat naar Instagram.</p></li>
@@ -236,8 +97,8 @@
   <section id="hoe" class="hoe route" aria-labelledby="kop-hoe">
     <div class="binnen">
       <div class="koppen op">
-        <p class="meter"><b>4 m</b> Zo werkt het</p>
-        <h2 class="kop2" id="kop-hoe">Eén keer instellen. Klaar.</h2>
+        <p class="meter"><b>4 m</b></p>
+        <h2 class="kop2" id="kop-hoe">Je stelt het één keer in</h2>
       </div>
       <ol class="stappen op">
         <li>
@@ -254,7 +115,7 @@
             <rect x="8" y="10" width="30" height="56" rx="7" fill="#172033"/><rect x="11" y="13" width="24" height="50" rx="4.5" fill="#2A3654"/><circle cx="23" cy="17.5" r="1.6" fill="#172033"/>
             <mask id="stap-weg" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="76"><path class="trek" pathLength="100" d="M52 40C92 4 126 72 166 44C186 30 206 30 224 36" fill="none" stroke="#fff" stroke-width="8"/></mask>
             <path d="M52 40C92 4 126 72 166 44C186 30 206 30 224 36" fill="none" stroke="#E5703A" stroke-width="2.6" stroke-dasharray="7 8" mask="url(#stap-weg)"/>
-            <ellipse cx="262" cy="44" rx="33" ry="31" fill="url(#puck-schaduw)"/><g transform="translate(260 38) scale(0.290)"><circle r="100" fill="#7E8183"/><circle r="96" fill="url(#puck-rand)"/><circle r="88" fill="url(#puck-top)"/><circle r="38.2" fill="none" stroke="url(#puck-ring)" stroke-width="32"/></g>
+            <ellipse cx="262" cy="46" rx="37" ry="26" fill="url(#puck-schaduw)"/><image href="media/puck.webp" x="228" y="13" width="64" height="50"/>
           </svg>
         </li>
         <li>
@@ -265,7 +126,7 @@
             <mask id="stap-tijd" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="76"><circle class="trek" pathLength="100" cx="40" cy="38" r="31" fill="none" stroke="#fff" stroke-width="16" transform="rotate(-90 40 38)"/></mask>
             <path d="M42.3 9.0L42.7 3.1M46.8 9.7L48.2 4.0M51.1 11.1L53.4 5.7M55.2 13.2L58.3 8.2M58.9 15.9L62.7 11.4M62.1 19.1L66.6 15.3M64.8 22.8L69.8 19.7M66.9 26.9L72.3 24.6M68.3 31.2L74.0 29.8M69.0 35.7L74.9 35.3M69.0 40.3L74.9 40.7M68.3 44.8L74.0 46.2M66.9 49.1L72.3 51.4M64.8 53.2L69.8 56.3M62.1 56.9L66.6 60.7M58.9 60.1L62.7 64.6M55.2 62.8L58.3 67.8M51.1 64.9L53.4 70.3M46.8 66.3L48.2 72.0M42.3 67.0L42.7 72.9M37.7 67.0L37.3 72.9M33.2 66.3L31.8 72.0M28.9 64.9L26.6 70.3M24.8 62.8L21.7 67.8M21.1 60.1L17.3 64.6M17.9 56.9L13.4 60.7M15.2 53.2L10.2 56.3M13.1 49.1L7.7 51.4M11.7 44.8L6.0 46.2M11.0 40.3L5.1 40.7M11.0 35.7L5.1 35.3M11.7 31.2L6.0 29.8M13.1 26.9L7.7 24.6M15.2 22.8L10.2 19.7M17.9 19.1L13.4 15.3M21.1 15.9L17.3 11.4M24.8 13.2L21.7 8.2M28.9 11.1L26.6 5.7M33.2 9.7L31.8 4.0M37.7 9.0L37.3 3.1" stroke="#D9DEE8" stroke-width="1.9" stroke-linecap="round"/>
             <path d="M42.3 9.0L42.7 3.1M46.8 9.7L48.2 4.0M51.1 11.1L53.4 5.7M55.2 13.2L58.3 8.2M58.9 15.9L62.7 11.4M62.1 19.1L66.6 15.3M64.8 22.8L69.8 19.7M66.9 26.9L72.3 24.6M68.3 31.2L74.0 29.8M69.0 35.7L74.9 35.3M69.0 40.3L74.9 40.7M68.3 44.8L74.0 46.2M66.9 49.1L72.3 51.4M64.8 53.2L69.8 56.3M62.1 56.9L66.6 60.7M58.9 60.1L62.7 64.6M55.2 62.8L58.3 67.8M51.1 64.9L53.4 70.3M46.8 66.3L48.2 72.0M42.3 67.0L42.7 72.9M37.7 67.0L37.3 72.9M33.2 66.3L31.8 72.0M28.9 64.9L26.6 70.3M24.8 62.8L21.7 67.8M21.1 60.1L17.3 64.6M17.9 56.9L13.4 60.7M15.2 53.2L10.2 56.3M13.1 49.1L7.7 51.4M11.7 44.8L6.0 46.2M11.0 40.3L5.1 40.7M11.0 35.7L5.1 35.3M11.7 31.2L6.0 29.8M13.1 26.9L7.7 24.6M15.2 22.8L10.2 19.7M17.9 19.1L13.4 15.3M21.1 15.9L17.3 11.4M24.8 13.2L21.7 8.2M28.9 11.1L26.6 5.7M33.2 9.7L31.8 4.0M37.7 9.0L37.3 3.1" stroke="#E5703A" stroke-width="1.9" stroke-linecap="round" mask="url(#stap-tijd)"/>
-            <text x="40" y="45.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="600" fill="#172033">15</text>
+            <text x="40" y="45.5" text-anchor="middle" font-family="Barlow, sans-serif" font-size="22" font-weight="600" fill="#172033">15</text>
             <text x="94" y="43.5" font-size="15" fill="#47506A">minuten pauze</text>
           </svg>
         </li>
@@ -277,9 +138,9 @@
   <section id="open" class="donker route" aria-labelledby="kop-open">
     <div class="binnen">
       <div class="op">
-        <p class="meter"><b>7 m</b> Open boek</p>
-        <h2 class="kop2" id="kop-open">Niets te verbergen. Kijk maar.</h2>
-        <p class="lead">Dit soort pucks kosten in de winkel al gauw €&nbsp;50, soms met een abonnement erbij. <strong>Hier zie je waar je geld heen gaat.</strong></p>
+        <p class="meter"><b>7 m</b></p>
+        <h2 class="kop2" id="kop-open">Hier gaat je geld heen</h2>
+        <p class="lead">Dit soort pucks kosten in de winkel al gauw €&nbsp;50, soms met een abonnement erbij.</p>
       </div>
 
       <div class="open-raster">
@@ -307,11 +168,7 @@
 
         <div class="open-deel op">
           <h3>Je data</h3>
-          <div class="nul">
-            <span class="groot-getal" aria-hidden="true">0</span>
-            <p><strong>De app weet niets van je.</strong> Hij kan niet eens op internet.</p>
-          </div>
-          <p>Geen account, geen trackers, geen reclame.</p>
+          <p>De app kan niet op internet. Wat je instelt, blijft dus op je telefoon. Er is ook geen account, geen tracker en geen reclame.</p>
         </div>
 
         <div class="open-deel op">
@@ -345,15 +202,16 @@
   <section id="eerlijk" class="route" aria-labelledby="kop-eerlijk">
     <div class="binnen">
       <div class="op">
-        <p class="meter"><b>9 m</b> Eerlijk is eerlijk</p>
-        <h2 class="kop2" id="kop-eerlijk">Een drempel. Geen slot.</h2>
-        <p class="lead">Wie echt wil, komt er altijd omheen. Dat is bewust zo.</p>
+        <p class="meter"><b>9 m</b></p>
+        <h2 class="kop2" id="kop-eerlijk">Uitzetten kan, verwijderen niet zomaar</h2>
+        <p class="lead">Uitzetten doe je in Android bij Toegankelijkheid. Om dat tegen te houden, zou de app moeten meelezen in je instellingen. Dat wil ik niet.</p>
       </div>
       <div class="wel-niet op">
         <div class="wel">
           <h3>Wat het wel doet</h3>
           <ul>
             <li><strong>Altijd aan.</strong> Ook na een herstart van je telefoon.</li>
+            <li><strong>Verwijderen:</strong> Duimrust verwijderen kan alleen in een pauze.</li>
             <li><strong>Noodknop:</strong> 3 keer per maand, na 5 minuten wachten.</li>
             <li><strong>Eigen tag:</strong> de app werkt ook met je eigen NFC&#8209;tag.</li>
           </ul>
@@ -361,7 +219,7 @@
         <div class="niet">
           <h3>Wat het niet doet</h3>
           <ul>
-            <li><strong>Geen slot.</strong> Je kunt Duimrust uitzetten in de instellingen van Android.</li>
+            <li><strong>Niet meelezen.</strong> Duimrust kijkt alleen welke app er open is. Check bij andere blokkeer-apps ook wat ze lezen.</li>
             <li><strong>Alleen Android.</strong> iPhone komt later.</li>
             <li><strong>Geen statistieken.</strong> Geen schermtijd en geen reeksen.</li>
           </ul>
@@ -373,8 +231,8 @@
   <section id="vragen" class="route" aria-labelledby="kop-vragen">
     <div class="binnen vragen-wrap">
       <div class="koppen op">
-        <p class="meter"><b>11 m</b> Vragen</p>
-        <h2 class="kop2" id="kop-vragen">Nog twijfels?</h2>
+        <p class="meter"><b>11 m</b></p>
+        <h2 class="kop2" id="kop-vragen">Vragen</h2>
         <p class="stil">Staat je vraag er niet bij? Mail me: <a href="mailto:hoi@duimrust.nl">hoi@duimrust.nl</a>. Ik reageer binnen 3 werkdagen.</p>
       </div>
       <div class="vragen op">
@@ -413,30 +271,20 @@
 
   <section id="bestellen" class="route eind" aria-labelledby="kop-bestellen">
     <div class="binnen">
-      <p class="meter op"><b>12 m</b> Je bent er. Hier ligt je puck.</p>
+      <p class="meter op"><b>12 m</b> Hier ligt je puck.</p>
 
       <div class="drop op">
         <div class="drop-beeld">
           <span class="drop-nummer">Drop 1 · Android</span>
-          <svg viewBox="0 0 300 170" aria-hidden="true">
-            <ellipse cx="154" cy="138" rx="146" ry="27" fill="url(#puck-schaduw)"/>
+          <svg viewBox="0 0 300 226" aria-hidden="true">
+            <ellipse cx="156" cy="136" rx="143" ry="86" fill="url(#puck-schaduw)"/>
             <g fill="none" stroke="#E5703A" stroke-width="2">
-              <ellipse class="drop-golf" cx="150" cy="80" rx="120" ry="36"/>
-              <ellipse class="drop-golf twee" cx="150" cy="80" rx="120" ry="36"/>
-              <ellipse class="drop-golf drie" cx="150" cy="80" rx="120" ry="36"/>
+              <ellipse class="drop-golf" cx="150" cy="91" rx="120" ry="77"/>
+              <ellipse class="drop-golf twee" cx="150" cy="91" rx="120" ry="77"/>
+              <ellipse class="drop-golf drie" cx="150" cy="91" rx="120" ry="77"/>
             </g>
             <g class="drop-puck">
-              <path d="M30 89.5v28.8a120 36 0 0 0 240 0V89.5z" fill="url(#puck-zij)"/>
-              <path d="M267.5 99.1L265.7 101.4V124.8L267.5 122.5zM262.3 104.5L259.3 106.7V130.1L262.3 127.9zM254.3 109.6L250.2 111.6V135.1L254.3 133.0zM243.8 114.3L238.6 116.1V139.5L243.8 137.7zM230.9 118.4L224.9 120.0V143.4L230.9 141.8zM216.1 121.9L209.3 123.1V146.6L216.1 145.3zM199.6 124.6L192.2 125.5V149.0L199.6 148.0zM181.9 126.5L174.1 127.1V150.5L181.9 150.0zM163.4 127.6L155.4 127.8V151.2L163.4 151.0zM144.6 127.8L136.6 127.6V151.0L144.6 151.2zM125.9 127.1L118.1 126.5V150.0L125.9 150.5zM107.8 125.5L100.4 124.6V148.0L107.8 149.0zM90.7 123.1L83.9 121.9V145.3L90.7 146.6zM75.1 120.0L69.1 118.4V141.8L75.1 143.4zM61.4 116.1L56.2 114.3V137.7L61.4 139.5zM49.8 111.6L45.7 109.6V133.0L49.8 135.1zM40.7 106.7L37.7 104.5V127.9L40.7 130.1zM34.3 101.4L32.5 99.1V122.5L34.3 124.8z" fill="#5F6163"/>
-              <ellipse cx="150" cy="89.5" rx="120" ry="36" fill="url(#puck-zij)"/>
-              <ellipse cx="150" cy="85.7" rx="119.2" ry="35.8" fill="url(#puck-rand)"/>
-              <ellipse cx="150" cy="82.7" rx="117.6" ry="35.3" fill="url(#puck-rand)"/>
-              <ellipse cx="150" cy="80" rx="114.8" ry="34.4" fill="url(#puck-top)"/>
-              <ellipse cx="150" cy="80" rx="65" ry="19.5" fill="url(#puck-ring)"/>
-              <ellipse cx="150" cy="80" rx="26.6" ry="8" fill="url(#puck-top)"/>
-              <g fill="none" stroke="#000" stroke-opacity=".055" stroke-width=".8"><ellipse cx="150" cy="80" rx="11.5" ry="3.4"/><ellipse cx="150" cy="80" rx="19.5" ry="5.8"/><ellipse cx="150" cy="80" rx="34.4" ry="10.3"/><ellipse cx="150" cy="80" rx="42.5" ry="12.7"/><ellipse cx="150" cy="80" rx="50.5" ry="15.1"/><ellipse cx="150" cy="80" rx="58.5" ry="17.5"/><ellipse cx="150" cy="80" rx="72.3" ry="21.7"/><ellipse cx="150" cy="80" rx="80.4" ry="24.1"/><ellipse cx="150" cy="80" rx="88.4" ry="26.5"/><ellipse cx="150" cy="80" rx="96.4" ry="28.9"/><ellipse cx="150" cy="80" rx="104.5" ry="31.3"/><ellipse cx="150" cy="80" rx="110.2" ry="33.0"/></g>
-          <g fill="none" stroke="#502410" stroke-opacity=".28" stroke-width=".9"><ellipse cx="150" cy="80" rx="65" ry="19.5"/><ellipse cx="150" cy="80" rx="26.6" ry="8.0"/></g>
-          <clipPath id="puck-b"><ellipse cx="150" cy="80" rx="114.8" ry="34.4"/></clipPath><g clip-path="url(#puck-b)"><ellipse cx="102" cy="68" rx="86" ry="33" fill="url(#puck-glans)"/></g>
+              <image href="media/puck.webp" x="30" y="14" width="240" height="188"/>
             </g>
           </svg>
         </div>
