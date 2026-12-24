@@ -748,3 +748,14 @@ html[data-m] { --bg: #EDEFF3; }
 .drop, .bon { box-shadow: none !important; }
 .fotorand, .herkenbaar .foto .lijst { border-radius: calc(var(--r) + 8px); }
 .fotorand img, .herkenbaar .foto img { border-radius: var(--r); }
+
+/* Telefoon: foto's, bon en prijskaart over de volle breedte; de stippellijn loopt erachterlangs */
+@media (max-width: 599px) {
+  .route .foto, .route .bon, .route .drop { margin-left: calc(var(--in) * -1); position: relative; z-index: 1; }
+  .route .foto figcaption { padding-left: var(--in); }
+}
+/* Nooit twee wachtlijstknoppen in beeld: die in de kop verdwijnt zolang er een andere te zien is (site.js) */
+.kop .knop { transition: opacity .25s ease; }
+.kop .knop.weg { opacity: 0; visibility: hidden; transition: none; }
+/* Geen gekleurde streep langs de linkerrand */
+.kort { border-left: 0; padding-left: 0; }

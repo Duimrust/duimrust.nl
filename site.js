@@ -10,6 +10,24 @@
   window.addEventListener('scroll', scrol, { passive: true });
   scrol();
 
+  // Nooit twee wachtlijstknoppen (of bestelknoppen) tegelijk: die in de kop verdwijnt zolang er op de pagina
+  // zelf een te zien is, en komt terug zodra die uit beeld is.
+  var kopKnop = document.querySelector('.kop .knop');
+  var paginaKnoppen = [].slice.call(document.querySelectorAll('main a.knop'));
+  function kopKnopBij() {
+    var onder = window.innerHeight, boven = kop.offsetHeight; // achter de kop telt als uit beeld
+    kopKnop.classList.toggle('weg', paginaKnoppen.some(function (el) {
+      var r = el.getBoundingClientRect();
+      return r.height > 0 && r.bottom > boven && r.top < onder;
+    }));
+  }
+  if (kopKnop) {
+    window.addEventListener('scroll', kopKnopBij, { passive: true });
+    window.addEventListener('resize', kopKnopBij);
+    window.addEventListener('load', kopKnopBij);
+    kopKnopBij();
+  }
+
   // Logo: op andere pagina's gewoon naar de homepagina. Op de homepagina zelf niet herladen,
   // maar soepel terug naar boven (net als tikken op de statusbalk van je telefoon).
   var logo = document.querySelector('.kop .logo');

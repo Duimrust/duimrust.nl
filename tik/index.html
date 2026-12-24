@@ -97,6 +97,11 @@
   const isIphone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   if (isAndroid) document.querySelector('.js-iphone').hidden = true;
   if (isIphone) document.querySelector('.js-android').hidden = true;
+  // Beide in beeld? Dan is een wachtlijstknop genoeg: het is dezelfde lijst.
+  if (!isAndroid && !isIphone && !PLAY_STORE_LIVE) {
+    document.querySelector('.js-iphone .knop').hidden = true;
+    document.querySelector('.js-iphone p').textContent = 'De iPhone-versie komt later. Kies op de wachtlijst voor iPhone, dan krijg je één mail zodra hij er is.';
+  }
 </script>
 </body>
 </html>
