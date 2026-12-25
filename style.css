@@ -642,7 +642,7 @@ summary::after { border-color: var(--stil); }
 .krijg-lijst h3 { font-size: 1.35rem; margin: 0 0 .2em; }
 .krijg-lijst p { margin: 0; color: var(--stil); }
 @media (min-width: 700px) {
-  .krijg-lijst { grid-template-columns: 1fr 1fr; column-gap: 72px; }
+  .krijg-lijst { grid-template-columns: repeat(3, 1fr); column-gap: 48px; }
   .krijg-lijst li { padding: 24px 0 28px; }
 }
 /* Open boek: tekst links, het bonnetje rechts */
