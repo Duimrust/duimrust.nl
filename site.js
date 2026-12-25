@@ -1,5 +1,5 @@
 /* Duimrust – het beetje JavaScript dat de site gebruikt.
-   Zonder JavaScript werkt alles ook, alleen zonder teller en zonder infaden. */
+   Zonder JavaScript werkt alles ook, alleen zonder teller en animaties. */
 (function () {
   var html = document.documentElement;
   var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,18 +14,14 @@
   // zelf een te zien is, en komt terug zodra die uit beeld is.
   var kopKnop = document.querySelector('.kop .knop');
   var paginaKnoppen = [].slice.call(document.querySelectorAll('main a.knop'));
-  function kopKnopBij() {
-    var onder = window.innerHeight, boven = kop.offsetHeight; // achter de kop telt als uit beeld
-    kopKnop.classList.toggle('weg', paginaKnoppen.some(function (el) {
-      var r = el.getBoundingClientRect();
-      return r.height > 0 && r.bottom > boven && r.top < onder;
-    }));
-  }
-  if (kopKnop) {
-    window.addEventListener('scroll', kopKnopBij, { passive: true });
-    window.addEventListener('resize', kopKnopBij);
-    window.addEventListener('load', kopKnopBij);
-    kopKnopBij();
+  if (kopKnop && 'IntersectionObserver' in window) {
+    var inBeeld = new Set();
+    var knopKijker = new IntersectionObserver(function (items) {
+      items.forEach(function (i) { inBeeld[i.isIntersecting ? 'add' : 'delete'](i.target); });
+      kopKnop.classList.toggle('weg', inBeeld.size > 0);
+    }, { rootMargin: '-' + kop.offsetHeight + 'px 0px 0px 0px' }); // achter de kop telt als uit beeld
+    paginaKnoppen.forEach(function (el) { knopKijker.observe(el); });
+    if (!paginaKnoppen.length) kopKnop.classList.remove('weg');
   }
 
   // Logo: op andere pagina's gewoon naar de homepagina. Op de homepagina zelf niet herladen,
@@ -38,23 +34,6 @@
       window.scrollTo({ top: 0, behavior: rustig ? 'auto' : 'smooth' });
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     });
-  }
-
-  // EÉN REGEL VOOR ALLES WAT BEWEEGT (infaden, lijstjes, bon, meters, aankomst bij 12 m):
-  // een animatie speelt opnieuw zodra dat ene onderdeel (een stap, een regel, een tekening) onder je scherm
-  // is weggescrold. Wat nog in beeld staat, verspringt dus nooit.
-  // Wat boven je scherm verdwijnt, blijft gewoon staan.
-  var resetKijker = 'IntersectionObserver' in window && new IntersectionObserver(function (items) {
-    items.forEach(function (i) {
-      if (!i.isIntersecting && i.boundingClientRect.top > 0 && i.target._opnieuw) {
-        i.target._opnieuw.forEach(function (fn) { fn(); });
-      }
-    });
-  }, { rootMargin: '100000px 0px 0px 0px' }); // alles boven het scherm telt als "in beeld": zo mist snel terugscrollen niets
-  function opnieuw(el, fn) {
-    if (!resetKijker || !el) return;
-    (el._opnieuw = el._opnieuw || []).push(fn);
-    resetKijker.observe(el);
   }
 
   // Wat zichzelf tekent (de weg en de ring in de stappen, de bon, de puck bij 12 m) hoeft niet helemaal uit beeld:
@@ -81,72 +60,6 @@
     try { navigator.vibrate(patroon); } catch (e) {}
   }
 
-  // Zelf proberen: tik op de puck bovenaan. Precies zoals de app:
-  // - Tik 1 (blokscherm open): het blokscherm sluit, je bent terug in Instagram, met de melding "15 minuten pauze" (2,5 s).
-  // - Tik 2 (tijdens de pauze): melding "Duimrust staat weer aan" (2,5 s) en het blokscherm komt meteen terug.
-  var beeld = document.querySelector('.held-beeld');
-  var held = beeld && beeld.querySelector('svg');
-  if (held && held.querySelector('.scherm-a')) {
-    var hint = beeld.querySelector('.js-probeer');
-    var toastKlok = null, igKlok = null, igKlok2 = null;
-    if (hint) hint.hidden = false;
-    held.classList.add('speelbaar');
-    held.setAttribute('role', 'button');
-    held.setAttribute('tabindex', '0');
-    held.setAttribute('aria-pressed', 'false');
-    held.setAttribute('aria-label', 'Probeer het: tik op de puck voor een pauze. Nog een keer tikken blokkeert alles weer.');
-    var laatsteTik = 0;
-    function tik() {
-      // Net als in de app (TikRem): een nieuwe tik telt pas na 1,5 seconde.
-      var nuTik = Date.now();
-      if (nuTik - laatsteTik < 1500) return;
-      laatsteTik = nuTik;
-      // De demo staat stil op het blokscherm; pas een tik op de puck zet hem in gang.
-      var pauze = !beeld.classList.contains('pauze');
-      beeld.classList.add('zelf');
-      beeld.classList.toggle('pauze', pauze);
-      // Pauze: het blokscherm krimpt weg naar het startscherm, daarna open je Instagram.
-      // Weer blokkeren: Instagram krimpt weg en het blokscherm staat er meteen weer.
-      clearTimeout(igKlok); clearTimeout(igKlok2);
-      beeld.classList.remove('ig-tik');
-      if (pauze) {
-        igKlok = setTimeout(function () { beeld.classList.add('ig-tik'); }, 900);
-        igKlok2 = setTimeout(function () { beeld.classList.remove('ig-tik'); beeld.classList.add('ig-open'); }, 1050);
-      } else {
-        beeld.classList.remove('ig-open');
-      }
-      beeld.classList.remove('tikt'); void beeld.offsetWidth; beeld.classList.add('tikt');
-      held.setAttribute('aria-pressed', String(pauze));
-      clearTimeout(toastKlok);
-      var soort = pauze ? 'toont-pauze' : 'toont-toast';
-      beeld.classList.remove('toont-pauze', 'toont-toast');
-      beeld.classList.add(soort);
-      toastKlok = setTimeout(function () { beeld.classList.remove(soort); }, 2500);
-      tril(pauze ? [70] : [60, 110, 60]); // dezelfde trillingen als de app (Geluid.kt: OPEN en DICHT)
-    }
-    held.addEventListener('click', tik);
-    // Het licht op de puck volgt je muis een beetje. Alleen met een echte muis.
-    var glans = held.querySelector('.glans');
-    if (glans && !rustig && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      document.querySelector('.held').addEventListener('pointermove', function (e) {
-        var r = held.getBoundingClientRect();
-        var x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 600));
-        var y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height * .86) / 500));
-        glans.style.setProperty('--lx', (68 + x * 95).toFixed(0));
-        glans.style.setProperty('--ly', (y * 16).toFixed(0));
-      }, { passive: true });
-    }
-    // Focusrand alleen voor toetsenbord: niet bij klikken of tikken.
-    var metTab = false;
-    document.addEventListener('keydown', function (e) { if (e.key === 'Tab') metTab = true; });
-    document.addEventListener('pointerdown', function () { metTab = false; });
-    held.addEventListener('focus', function () { held.classList.toggle('toets', metTab); });
-    held.addEventListener('blur', function () { held.classList.remove('toets'); });
-    held.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tik(); }
-    });
-  }
-
   // De foto van de puck omdraaien: bovenkant en onderkant liggen precies op elkaar.
   document.querySelectorAll('.js-draai').forEach(function (f) {
     var knop = f.querySelector('.draai-knop'), fotos = f.querySelectorAll('img');
@@ -156,39 +69,15 @@
       knop.textContent = om ? 'Draai terug' : 'Draai hem om';
     }
     zet(false); knop.hidden = false;
-    knop.addEventListener('click', function () { zet(!f.classList.contains('om')); });
+    // De onderkant laadt pas als de pagina klaar is, zodat de eerste foto er sneller staat.
+    function laad() { fotos[1].hidden = false; }
+    if (document.readyState === 'complete') laad(); else window.addEventListener('load', laad);
+    knop.addEventListener('click', function () { laad(); zet(!f.classList.contains('om')); });
   });
 
-  // Rustig infaden van blokken (één beweging, uit bij "minder beweging").
-  var blokken = document.querySelectorAll('.op');
-  if ('IntersectionObserver' in window && !rustig && blokken.length) {
+  // Bon en tekeningen (uit bij "minder beweging").
+  if ('IntersectionObserver' in window && !rustig) {
     html.classList.add('js');
-    // Lijstjes (stappen, tijdlijn, vragen, wel/niet) komen één voor één binnen.
-    document.querySelectorAll('.stappen.op, .tijdlijn.op, .vragen.op, .wel-niet.op').forEach(function (rij) {
-      rij.classList.add('rij');
-    });
-    var tekenaar = new IntersectionObserver(function (items) {
-      items.forEach(function (i) { if (i.isIntersecting) i.target.classList.add('getekend'); });
-    }, { rootMargin: '100000px 0px -20% 0px', threshold: 0.9 });
-    document.querySelectorAll('.stap-beeld').forEach(function (s) {
-      tekenaar.observe(s);
-      terugBijLijn(s, function () { s.classList.remove('getekend'); });
-    });
-    var kijker = new IntersectionObserver(function (items) {
-      var n = 0; // wat tegelijk in beeld komt, volgt elkaar kort op
-      items.forEach(function (i) {
-        if (!i.isIntersecting || i.target.classList.contains('zien')) return;
-        i.target.style.setProperty('--i', n++);
-        i.target.classList.add('zien');
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    blokken.forEach(function (b) {
-      (b.classList.contains('rij') ? [].slice.call(b.children) : [b]).forEach(function (deel) {
-        kijker.observe(deel);
-        opnieuw(deel, function () { deel.classList.remove('zien'); });
-      });
-    });
-
     // De bon print opnieuw volgens dezelfde regel. We kijken naar het blok eromheen,
     // want de bon zelf staat tijdens het printen nog "in de sleuf".
     document.querySelectorAll('.bon').forEach(function (bon) {
@@ -199,14 +88,12 @@
     });
   }
 
-  // De wandeling: de lijn kleurt mee, de meters lichten op,
-  // en de achtergrond wordt per meter iets warmer. Alleen op de homepagina.
+  // De wandeling: de lijn kleurt mee, de meters lichten op. Alleen op de homepagina.
   var lijnen = [].slice.call(document.querySelectorAll('.route .binnen'));
   var meters = [].slice.call(document.querySelectorAll('.route .meter'));
   if (lijnen.length && meters.length) {
     html.classList.add('loopt');
     var kopMeter = document.querySelector('.js-kop-meter');
-    var themaKleur = document.querySelector('meta[name="theme-color"]');
     var huidig = 0, gepland = false;
     // Aankomst bij je puck (de afbeelding in de bestelkaart): golven, opwippen en een zachte golf in
     // je hand. Speelt als de puck voor de helft in beeld komt, en opnieuw na terugscrollen (terugBijLijn).
@@ -264,14 +151,12 @@
       if (nu !== huidig) {
         var richting = nu > huidig ? 'vooruit' : 'achteruit';
         huidig = nu;
-        html.setAttribute('data-m', String(nu));
         if (kopMeter) {
           kopMeter.textContent = nu ? nu + ' m' : '';
           kopMeter.classList.remove('vooruit', 'achteruit');
           void kopMeter.offsetWidth; // animatie opnieuw starten
           kopMeter.classList.add(richting);
         }
-        if (themaKleur) setTimeout(function () { themaKleur.content = getComputedStyle(html).getPropertyValue('--bg').trim(); }, 0);
       }
     }
     function plan() { if (!gepland) { gepland = true; requestAnimationFrame(teken); } }
