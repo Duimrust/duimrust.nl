@@ -652,3 +652,20 @@ summary::after { border-color: var(--stil); }
   #open .open-deel:first-child { grid-column: 2; grid-row: 1 / span 2; }
   #open .open-deel.stop { grid-column: 1; grid-row: 2; padding: 32px 0 0; border-top: 1px solid var(--donker-lijn); }
 }
+
+/* Het wachtlijstformulier in een venster: hele scherm op een telefoon, een kaart op een computer */
+.formulier { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #172033; }
+.formulier[open] { display: flex; flex-direction: column; }
+.formulier::backdrop { background: rgba(23, 32, 51, .6); }
+.formulier-kop { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 20px; border-bottom: 1px solid #D5DAE4; }
+.formulier-kop p { margin: 0; font-weight: 650; }
+.formulier-kop button { min-height: 48px; padding: 0 14px; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.formulier-vak { flex: 1; position: relative; min-height: 0; }
+.formulier iframe { position: absolute; inset: 0 14px; width: calc(100% - 28px); height: 100%; border: 0; }
+.formulier-laadt { position: relative; margin: 0; padding: 24px 20px; color: #47506A; }
+.formulier-laadt a { position: relative; z-index: 1; }
+.formulier.geladen .formulier-laadt { visibility: hidden; }
+html:has(.formulier[open]) { overflow: hidden; }
+@media (min-width: 700px) {
+  .formulier { width: 520px; height: min(780px, calc(100dvh - 48px)); margin: auto; border-radius: var(--r); overflow: hidden; }
+}

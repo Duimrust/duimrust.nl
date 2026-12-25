@@ -19,7 +19,7 @@
     var knopKijker = new IntersectionObserver(function (items) {
       items.forEach(function (i) { inBeeld[i.isIntersecting ? 'add' : 'delete'](i.target); });
       kopKnop.classList.toggle('weg', inBeeld.size > 0);
-    }, { rootMargin: '-' + kop.offsetHeight + 'px 0px 0px 0px' }); // achter de kop telt als uit beeld
+    }, { rootMargin: '-' + kop.offsetHeight + 'px 0px 300px 0px' }); // achter de kop telt als uit beeld
     paginaKnoppen.forEach(function (el) { knopKijker.observe(el); });
     if (!paginaKnoppen.length) kopKnop.classList.remove('weg');
   }
@@ -242,5 +242,40 @@
     } else if (kopieerOud(adres)) {
       toonKopie(adres);
     }
+  });
+})();
+
+// Wachtlijst: het formulier van Tally opent in een venster op deze pagina. Tally laadt pas na de tik.
+(function () {
+  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  var en = document.documentElement.lang === 'en', venster, kader;
+  function open(link) {
+    if (!venster) {
+      venster = document.createElement('dialog');
+      venster.className = 'formulier';
+      venster.setAttribute('aria-label', en ? 'Waitlist' : 'Wachtlijst');
+      venster.innerHTML = '<div class="formulier-kop"><p>' + (en ? 'Waitlist' : 'Wachtlijst') + '</p><button type="button">' + (en ? 'Close' : 'Sluiten') + '</button></div>' +
+        '<div class="formulier-vak"><p class="formulier-laadt">' + (en ? 'Loading the form.' : 'Het formulier laadt.') + ' <a target="_blank" rel="noopener">' +
+        (en ? 'Not working? Open it here' : 'Lukt het niet? Open het hier') + '</a></p></div>';
+      venster.querySelector('a').href = link.href;
+      venster.querySelector('button').addEventListener('click', function () { venster.close(); });
+      venster.addEventListener('click', function (e) { if (e.target === venster) venster.close(); }); // tik naast het venster
+      kader = document.createElement('iframe');
+      kader.title = en ? 'Waitlist form (Dutch)' : 'Formulier voor de wachtlijst';
+      kader.src = link.href.replace('/r/', '/embed/') + '?hideTitle=1&alignLeft=1&transparentBackground=1';
+      venster.querySelector('.formulier-vak').appendChild(kader);
+      document.body.appendChild(venster);
+    }
+    venster.showModal();
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://tally.so' || !kader || e.source !== kader.contentWindow) return;
+    if (String(e.data).indexOf('Tally.FormLoaded') > -1) venster.classList.add('geladen');
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="https://tally.so/r/"]');
+    if (!a || a.closest('dialog') || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    open(a);
   });
 })();
