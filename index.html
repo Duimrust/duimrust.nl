@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>App-blokkeerpuck: blokkeer elke app op Android – Duimrust</title>
-<meta name="description" content="Kies zelf welke apps dichtgaan: TikTok en Instagram, maar ook games, nieuws of je mail. Ze blijven dicht tot je naar je puck loopt. Verwacht € 14,95, zonder abonnement.">
+<title>Duimrust: app-blokkeerpuck voor Android, zonder abonnement</title>
+<meta name="description" content="Wil je scrollen? Loop eerst naar je app-blokkeerpuck. Eind april voor € 14,95, zonder abonnement. De app wordt open source en kan niet op internet.">
 <meta name="theme-color" content="#EDEFF3">
+<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -20,7 +21,7 @@
 <meta property="og:image:alt" content="Een hand met de grijze puck met oranje ring. Erboven staat: Wil je scrollen? Loop eerst naar je puck.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3edbb47a">
+<link rel="stylesheet" href="style.css?v=1a899afa">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <link rel="alternate" hreflang="nl" href="https://duimrust.nl/">
 <link rel="alternate" hreflang="en" href="https://duimrust.nl/en.html">
@@ -35,7 +36,6 @@
 <header class="kop">
   <div class="kop-binnen">
     <a class="logo" href="index.html" aria-label="Duimrust, naar de homepagina">duimrust</a>
-    <span class="kop-meter js-kop-meter" aria-hidden="true"></span>
     <nav aria-label="Hoofdmenu">
       <a href="#hoe">Hoe het werkt</a>
       <a href="open.html">Open boek</a>
@@ -56,7 +56,7 @@
           <a class="knop" href="https://tally.so/r/7Xd876">Zet me op de wachtlijst</a>
           <a class="link" href="#hoe">Zo werkt het</a>
         </div>
-        <p class="zekerheid">Voor Android. De app en de eerste pucks verwacht ik eind april. Je krijgt alleen een mail als er pucks te koop zijn.</p>
+        <p class="zekerheid">Verwacht eind april voor <strong>€&nbsp;14,95</strong>.<br>Verzending inbegrepen, geen abonnement. Voor Android.</p>
       </div>
 
       <figure class="held-beeld draai-foto js-draai">
@@ -70,10 +70,22 @@
     </div>
   </section>
 
+  <section class="krijg" aria-labelledby="kop-krijg">
+    <div class="binnen">
+      <h2 class="kop2" id="kop-krijg">Dit krijg je voor €&nbsp;14,95</h2>
+      <ul class="krijg-lijst">
+        <li><h3>Geen abonnement</h3><p>Je betaalt één keer. De app is gratis en zonder reclame.</p></li>
+        <li><h3>Een app zonder internet</h3><p>Hij kan niets versturen. Je hebt ook geen account nodig.</p></li>
+        <li><h3>Open source</h3><p>Uiterlijk bij de eerste drop zet ik de code online. Dan kan iedereen hem nakijken.</p></li>
+        <li><h3>2 jaar garantie</h3><p>Gaat je puck stuk? Dan los ik het gratis op.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="herkenbaar route eerste" aria-labelledby="kop-herkenbaar">
     <div class="binnen">
       <div>
-        <p class="meter" aria-hidden="true"><b>2 m</b></p>
+        <p class="meter" data-m="2" aria-hidden="true"></p>
         <h2 class="kop2" id="kop-herkenbaar">Een timer klik je zo weg</h2>
         <p class="lead">Naar je puck lopen doe je niet zomaar.</p>
       </div>
@@ -92,7 +104,7 @@
   <section id="hoe" class="hoe route" aria-labelledby="kop-hoe">
     <div class="binnen">
       <div class="koppen">
-        <p class="meter" aria-hidden="true"><b>4 m</b></p>
+        <p class="meter" data-m="4" aria-hidden="true"></p>
         <h2 class="kop2" id="kop-hoe">Je stelt het één keer in</h2>
       </div>
       <ol class="stappen">
@@ -116,10 +128,25 @@
     </div>
   </section>
 
+  <section class="maker route" aria-labelledby="kop-maker">
+    <div class="binnen">
+      <div>
+        <h2 class="kop2" id="kop-maker">Al zes versies verder</h2>
+        <p class="lead">De puck is bijna klaar.</p>
+      </div>
+      <ol class="tijdlijn stand">
+        <li><span class="tijd">22 dec</span><p>Prototype 4. Bijna perfect, op de afwerking na. Met 3 antislipvoetjes.</p></li>
+        <li><span class="tijd">25 dec</span><p>Prototype 5. Nu 4 antislipvoetjes, dan ligt hij steviger. Alleen zaten er geen uitsparingen voor in.</p></li>
+        <li><span class="tijd">Nu</span><p>Prototype 6. Net geprint, met een uitsparing voor elk voetje.</p></li>
+        <li><span class="tijd">Eind april</span><p>De app en de eerste 50 pucks, als alles goed gaat.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <section id="open" class="donker route" aria-labelledby="kop-open">
     <div class="binnen">
       <div>
-        <p class="meter" aria-hidden="true"><b>7 m</b></p>
+        <p class="meter" data-m="7" aria-hidden="true"></p>
         <h2 class="kop2" id="kop-open">Hier gaat je geld heen</h2>
         <p class="lead">Dit soort pucks kosten in de winkel al gauw €&nbsp;50, soms met een abonnement erbij.</p>
       </div>
@@ -134,42 +161,18 @@
             <table>
               <caption class="sr">Opbouw van de prijs van één puck</caption>
               <tbody>
-                <tr><th scope="row">Puck (filament)</th><td>€&nbsp;0,25</td></tr>
+                <tr><th scope="row">Puck (filament)</th><td>€&nbsp;0,41</td></tr>
                 <tr><th scope="row">NFC&#8209;tag</th><td>€&nbsp;0,30</td></tr>
-                <tr><th scope="row">3 antislipvoetjes + 1 reserve</th><td>€&nbsp;0,64</td></tr>
+                <tr><th scope="row">4 antislipvoetjes + 1 reserve</th><td>€&nbsp;0,80</td></tr>
                 <tr><th scope="row">Verpakking</th><td>€&nbsp;0,50</td></tr>
                 <tr><th scope="row">Porto</th><td>€&nbsp;3,74</td></tr>
                 <tr><th scope="row">Betaalkosten</th><td>€&nbsp;0,29</td></tr>
-                <tr class="mij"><th scope="row">Voor mij</th><td>€&nbsp;9,23</td></tr>
+                <tr class="mij"><th scope="row">Voor mij</th><td>€&nbsp;8,91</td></tr>
               </tbody>
               <tfoot><tr><th scope="row">Jij betaalt</th><td>€&nbsp;14,95</td></tr></tfoot>
             </table>
           </div>
           <p class="klein" style="margin-top:36px"><a class="link" href="open.html#prijs">Bekijk ook de prijs van 2 pucks</a></p>
-        </div>
-
-        <div class="open-deel">
-          <h3>Je data</h3>
-          <p>De app kan niet op internet en verstuurt dus niets. Hij houdt ook geen schermtijd of statistieken bij. Je hebt geen account nodig en er is geen reclame.</p>
-        </div>
-
-        <div class="open-deel">
-          <h3>De code</h3>
-          <p>Elke Android-app moet vooraf zeggen wat hij mag. Bij Duimrust is dat dit:</p>
-          <details class="meer">
-            <summary>Laat de code zien</summary>
-            <figure class="code">
-<pre><code><span class="c">&lt;!-- AndroidManifest.xml --&gt;</span>
-&lt;uses-permission android:name=
-  "android.permission.<b>NFC</b>" /&gt;
-&lt;uses-permission android:name=
-  "android.permission.<b>VIBRATE</b>" /&gt;
-
-<span class="c">&lt;!-- geen INTERNET --&gt;</span></code></pre>
-            <figcaption>NFC: om je puck te lezen. Trillen: zodat je een tik voelt. Internet: staat er niet in.</figcaption>
-          </figure>
-          </details>
-          <p class="klein" style="margin-top:14px">De volledige code zet ik uiterlijk bij de eerste drop openbaar op GitHub.</p>
         </div>
 
         <div class="open-deel stop">
@@ -181,10 +184,11 @@
     </div>
   </section>
 
+
   <section id="eerlijk" class="route" aria-labelledby="kop-eerlijk">
     <div class="binnen">
       <div>
-        <p class="meter" aria-hidden="true"><b>9 m</b></p>
+        <p class="meter" data-m="9" aria-hidden="true"></p>
         <h2 class="kop2" id="kop-eerlijk">Te makkelijk uit te zetten?</h2>
         <p class="lead">Zet dan strikte modus aan. Uitzetten of verwijderen doe je dan in een pauze, en daarvoor moet je eerst naar je puck.</p>
         <p class="stil">Strikte modus staat standaard uit. Je zet hem zelf aan in de app.</p>
@@ -195,7 +199,7 @@
   <section id="vragen" class="route" aria-labelledby="kop-vragen">
     <div class="binnen vragen-wrap">
       <div class="koppen">
-        <p class="meter" aria-hidden="true"><b>11 m</b></p>
+        <p class="meter" data-m="11" aria-hidden="true"></p>
         <h2 class="kop2" id="kop-vragen">Vragen</h2>
         <p class="stil">Staat je vraag er niet bij? Mail me: <a href="mailto:hoi@duimrust.nl">hoi@duimrust.nl</a>. Ik reageer binnen 3 werkdagen.</p>
       </div>
@@ -235,7 +239,7 @@
 
   <section id="bestellen" class="route eind" aria-labelledby="kop-bestellen">
     <div class="binnen">
-      <p class="meter" aria-hidden="true"><b>12 m</b> Hier ligt je puck.</p>
+      <p class="meter" data-m="12" aria-hidden="true">Hier ligt je puck.</p>
 
       <div class="drop">
         <div class="drop-beeld">
@@ -268,14 +272,9 @@
           </dl>
           <div>
             <a class="knop breed" href="https://tally.so/r/7Xd876">Zet me op de wachtlijst</a>
-            <p class="betalen">Ik vraag alleen je e-mailadres en welke telefoon je hebt. Je krijgt een mail als er nieuwe pucks zijn, tot je je afmeldt. Daarna wis ik je adres. Meer in de <a href="privacy.html">privacyverklaring</a>.</p>
+            <p class="betalen">Twee vragen: je e-mailadres, en of je Android of iPhone hebt. De iPhone-app komt later. Je krijgt een mail als er nieuwe pucks zijn, tot je je afmeldt. Zie de <a href="privacy.html">privacyverklaring</a>.</p>
           </div>
         </div>
-      </div>
-
-      <div class="iphone">
-        <h3>Heb je een iPhone?</h3>
-        <p>Die app komt later. Kies op de wachtlijst voor iPhone, dan krijg je één mail zodra hij er is.</p>
       </div>
 
       <div class="iphone">
@@ -323,6 +322,6 @@
   <p class="voet-noot"><span>Geen cookies. Geen trackers.</span><span>De code komt uiterlijk bij de eerste drop online.</span></p>
 </footer>
 
-<script src="site.js?v=b115dd8f"></script>
+<script src="site.js?v=9a2a9581"></script>
 </body>
 </html>

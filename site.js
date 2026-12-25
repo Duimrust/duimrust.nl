@@ -13,7 +13,7 @@
   // Nooit twee wachtlijstknoppen (of bestelknoppen) tegelijk: die in de kop verdwijnt zolang er op de pagina
   // zelf een te zien is, en komt terug zodra die uit beeld is.
   var kopKnop = document.querySelector('.kop .knop');
-  var paginaKnoppen = [].slice.call(document.querySelectorAll('main a.knop'));
+  var paginaKnoppen = [].slice.call(document.querySelectorAll('main .knop'));
   if (kopKnop && 'IntersectionObserver' in window) {
     var inBeeld = new Set();
     var knopKijker = new IntersectionObserver(function (items) {
@@ -114,7 +114,7 @@
     }
     // Het getal zelf blijft staan: optellen liet het even terugspringen (7 → 5 → 6 → 7).
     meters.forEach(function (m) {
-      m.dataset.m = parseInt(m.querySelector('b').textContent, 10) || 0;
+      m.dataset.m = parseInt(m.dataset.m, 10) || 0;
     });
 
     // Vaste schermhoogte: op een telefoon schuift de adresbalk in en uit, en dan verandert

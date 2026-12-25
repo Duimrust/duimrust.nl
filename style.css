@@ -596,3 +596,59 @@ summary::after { border-color: var(--stil); }
 #eerlijk p:last-child { margin-bottom: 0; }
 .betalen { text-align: left; }
 .voet { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+
+/* ---------- Beste site (voorstel 25 december 2026) ---------- */
+/* De route: alleen het punt op de lijn, naast de kop. Geen getal boven elke kop. */
+.route .meter[data-m]:empty { position: absolute; margin-top: .75rem; }
+@media (min-width: 900px) {
+  .route .meter[data-m]:empty { margin-top: 1.6rem; }
+}
+.eind .meter { font-size: 1.05rem; }
+/* Eerste scherm: de prijs mag gezien worden */
+.zekerheid strong { color: var(--ink); font-size: 1.1rem; }
+@media (max-width: 599px) {
+  .held-actie .link { display: none; } /* één keuze op een telefoon, scrollen wijst zichzelf */
+  .held-actie .knop { width: 100%; }
+  .zekerheid { margin-top: 16px; }
+}
+/* Wie het maakt */
+.maker .lead { margin: 0; }
+.maker .binnen { padding-top: 0; }
+.maker .stand { margin-top: 28px; }
+.stand .tijd { font-size: 1.25rem; font-weight: 600; white-space: nowrap; }
+@media (min-width: 900px) {
+  .maker .binnen { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 72px; align-items: start; }
+  .maker .stand { margin-top: 8px; }
+}
+/* De knop op losse pagina's krijgt lucht (404) */
+.pagina-kop .lead + p { margin-top: 24px; }
+
+/* Alle foto's hetzelfde: rondom een wit randje, ronde hoeken en een zachte schaduw, binnen de kolom */
+.foto .lijst, .herkenbaar .foto .lijst, .fotorand, figure.foto > img { display: block; box-sizing: border-box; position: relative; overflow: hidden; background: #fff; border: 8px solid #fff; border-radius: calc(var(--r) + 8px); box-shadow: 0 1px 2px rgba(23, 32, 51, .10), 0 22px 50px -18px rgba(23, 32, 51, .32); }
+.foto .lijst img, .herkenbaar .foto img, .fotorand img { border-radius: var(--r); }
+.foto.omlijst { padding: 0; background: none; border: 0; border-radius: 0; }
+.foto.omlijst figcaption, .herkenbaar .foto figcaption { padding: 4px 10px 0; }
+.herkenbaar .foto { margin-right: 0; }
+@media (max-width: 599px) {
+  .route.herkenbaar .foto figcaption { padding-left: 10px; }
+}
+@media (min-width: 900px) {
+  .herkenbaar .foto img { height: auto; aspect-ratio: 5 / 6; }
+}
+/* Wat je krijgt */
+.krijg .binnen { padding-top: 0; }
+.krijg-lijst { list-style: none; margin: 28px 0 0; padding: 0; display: grid; }
+.krijg-lijst li { padding: 20px 0; border-top: 1px solid var(--lijn); }
+.krijg-lijst h3 { font-size: 1.35rem; margin: 0 0 .2em; }
+.krijg-lijst p { margin: 0; color: var(--stil); }
+@media (min-width: 700px) {
+  .krijg-lijst { grid-template-columns: 1fr 1fr; column-gap: 72px; }
+  .krijg-lijst li { padding: 24px 0 28px; }
+}
+/* Open boek: tekst links, het bonnetje rechts */
+@media (min-width: 900px) {
+  #open .binnen { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 40px 96px; align-items: start; }
+  #open .open-raster { display: contents; }
+  #open .open-deel:first-child { grid-column: 2; grid-row: 1 / span 2; }
+  #open .open-deel.stop { grid-column: 1; grid-row: 2; padding: 32px 0 0; border-top: 1px solid var(--donker-lijn); }
+}
