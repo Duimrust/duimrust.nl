@@ -759,3 +759,34 @@ html[data-m] { --bg: #EDEFF3; }
 .kop .knop.weg { opacity: 0; visibility: hidden; transition: none; }
 /* Geen gekleurde streep langs de linkerrand */
 .kort { border-left: 0; padding-left: 0; }
+
+/* ---------- Minder sjabloon (25 december 2026, akkoord van Ezra) ---------- */
+/* 1. De foto bij 2 m loopt door tot de schermrand, zonder wit randje en schaduw. Alleen de foto bovenaan houdt die. */
+.herkenbaar { --naar-rand: calc((min(100vw, var(--breed)) - 100vw) / 2 - var(--rand)); overflow-x: clip; } /* clip: 100vw telt de schuifbalk mee */
+.herkenbaar .foto { margin-right: var(--naar-rand); }
+.herkenbaar .foto .lijst { border: 0; box-shadow: none; background: none; border-radius: var(--r) 0 0 var(--r); }
+.herkenbaar .foto img { border-radius: 0; }
+.herkenbaar .foto figcaption { padding-left: 0; }
+@media (max-width: 599px) {
+  .herkenbaar .foto { margin-left: calc(var(--rand) * -1 - var(--in)); }
+  .herkenbaar .foto .lijst { border-radius: 0; }
+  .herkenbaar .foto figcaption { padding-left: calc(var(--rand) + var(--in)); }
+}
+@media (min-width: 900px) {
+  .herkenbaar .foto { margin-right: var(--naar-rand); }
+  .herkenbaar .foto img { aspect-ratio: auto; height: clamp(560px, 56vw, 760px); }
+}
+/* 2. Open boek: links het grote bonnetje, rechts de rest onder elkaar met een lijn ertussen (geen drie gelijke kolommen) */
+.open-raster { gap: 0; }
+.open-deel + .open-deel { margin: 0; padding: 32px 0; border-top: 1px solid var(--donker-lijn); }
+.open-deel:first-child { padding-bottom: 48px; }
+.open-raster .open-deel:last-child { padding-bottom: 0; }
+.open-deel.stop { display: block; }
+.open-deel.stop .link { display: inline-block; margin-top: 14px; }
+@media (min-width: 900px) {
+  .open-raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto auto 1fr; gap: 0 96px; }
+  .open-deel:first-child { grid-row: 1 / span 3; padding-bottom: 0; }
+  .open-deel + .open-deel { grid-column: 2; }
+  .open-deel:nth-child(2) { border-top: 0; padding-top: 0; }
+  .bon { max-width: 460px; padding-left: 32px; padding-right: 32px; font-size: 1.08rem; }
+}
