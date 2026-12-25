@@ -13,7 +13,7 @@
   // Nooit twee wachtlijstknoppen (of bestelknoppen) tegelijk: die in de kop verdwijnt zolang er op de pagina
   // zelf een te zien is, en komt terug zodra die uit beeld is.
   var kopKnop = document.querySelector('.kop .knop');
-  var paginaKnoppen = [].slice.call(document.querySelectorAll('main .knop'));
+  var paginaKnoppen = [].slice.call(document.querySelectorAll('main .knop, main .lijst-formulier'));
   if (kopKnop && 'IntersectionObserver' in window) {
     var inBeeld = new Set();
     var knopKijker = new IntersectionObserver(function (items) {
@@ -245,7 +245,43 @@
   });
 })();
 
-// Wachtlijst: het formulier van Tally opent in een venster op deze pagina. Tally laadt pas als je een wachtlijstknop aanraakt of aanwijst.
+// Wachtlijst: het formulier op de pagina zelf. Verstuurt naar Brevo zonder de pagina te verlaten.
+// Zonder JavaScript werkt het ook: dan opent de bevestiging van Brevo.
+(function () {
+  var f = document.getElementById('wachtlijst');
+  if (!f || !f.matches('.lijst-formulier') || !window.fetch || !window.FormData) return;
+  var knop = f.querySelector('button'), fout = f.querySelector('.fout'), tekst = knop.textContent, bezig = false;
+  var en = document.documentElement.lang === 'en';
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (bezig) return;
+    bezig = true;
+    fout.hidden = true;
+    knop.textContent = en ? 'One moment' : 'Even geduld';
+    var data = new FormData(f);
+    data.set('EMAIL', f.EMAIL.value.trim());
+    data.set('email_address_check', ''); // tegen robots; een browser die hem zelf invult mag geen aanmelding kosten
+    data.delete('html_type');
+    var stop = window.AbortController && new AbortController();
+    var wekker = setTimeout(function () { if (stop) stop.abort(); }, 15000);
+    fetch(f.getAttribute('action') + '?isAjax=1', { method: 'POST', body: data, credentials: 'omit', signal: stop ? stop.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r || r.success !== true) throw new Error('niet gelukt');
+        f.hidden = true;
+        var g = f.parentNode.querySelector('.gelukt');
+        g.hidden = false;
+        g.focus({ preventScroll: true });
+        g.scrollIntoView({ block: 'center' });
+        // Je staat er al op: de andere wachtlijstknoppen zijn klaar
+        [].forEach.call(document.querySelectorAll('a.knop[href$="#wachtlijst"]'), function (a) { a.remove(); });
+      })
+      .catch(function () { fout.hidden = false; })
+      .then(function () { clearTimeout(wekker); bezig = false; knop.textContent = tekst; });
+  });
+})();
+
+// Reserve, alleen als de knoppen naar Tally wijzen. Wachtlijst: het formulier van Tally opent in een venster op deze pagina. Tally laadt pas als je een wachtlijstknop aanraakt of aanwijst.
 (function () {
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   var en = document.documentElement.lang === 'en', venster, kader;

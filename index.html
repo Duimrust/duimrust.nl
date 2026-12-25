@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Een hand met de grijze puck met oranje ring. Erboven staat: Wil je scrollen? Loop eerst naar je puck.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=b8a64e47">
+<link rel="stylesheet" href="style.css?v=ab43b437">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <link rel="alternate" hreflang="nl" href="https://duimrust.nl/">
 <link rel="alternate" hreflang="en" href="https://duimrust.nl/en.html">
@@ -41,7 +41,7 @@
       <a href="open.html">Open boek</a>
       <a href="#vragen">Vragen</a>
     </nav>
-    <a class="knop klein weg" href="https://tally.so/r/7Xd876">Wachtlijst</a>
+    <a class="knop klein weg" href="#wachtlijst">Wachtlijst</a>
   </div>
 </header>
 
@@ -53,7 +53,7 @@
         <h1 id="kop-held">Wil je scrollen? Loop eerst naar je puck.</h1>
         <p class="intro">Met deze app-blokkeerpuck blijven de apps die jij kiest dicht, tot je naar je puck loopt. <strong>Meestal blijf je gewoon zitten.</strong></p>
         <div class="held-actie">
-          <a class="knop" href="https://tally.so/r/7Xd876">Zet me op de wachtlijst</a>
+          <a class="knop" href="#wachtlijst">Zet me op de wachtlijst</a>
           <a class="link" href="#hoe">Zo werkt het</a>
         </div>
         <p class="zekerheid">Verwacht eind april voor <strong>€&nbsp;14,95</strong>.<br>Verzending inbegrepen, geen abonnement. Voor Android.</p>
@@ -271,8 +271,27 @@
             <div><dt>Garantie</dt><dd>2 jaar. Gaat je puck stuk, dan los ik het gratis op.</dd></div>
           </dl>
           <div>
-            <a class="knop breed" href="https://tally.so/r/7Xd876">Zet me op de wachtlijst</a>
-            <p class="betalen">Twee vragen: je e-mailadres, en of je Android of iPhone hebt. De iPhone-app komt later. Je krijgt een mail als er nieuwe pucks zijn, tot je je afmeldt. Zie de <a href="privacy.html">privacyverklaring</a>.</p>
+            <form class="lijst-formulier" id="wachtlijst" method="post" action="https://12891421.sibforms.com/serve/MUIFAEv7ZGumeyM70cdy-m08PvPqEtEklOZLWIWiyRm8qD8OaRSo9NdaW52ZWWZQL3lC5QopSLZzhkLAt-ngYWXQp3QZ0PDd5bEZAYZ-NXIp_wRtgQ78U7pHvpdIlOXiNPK1zb_8djRz3HB8CoqHnl6u56-6W-lnTyYse1cpcIf9hVITzkOeBKhOHvbLO6ZuQprn0zi7UEJpEoEdCg==">
+              <label for="mail">Je e-mailadres</label>
+              <input id="mail" name="EMAIL" type="email" autocomplete="email" inputmode="email" maxlength="200" pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" title="Bijvoorbeeld naam@voorbeeld.nl" required>
+              <fieldset>
+                <legend>Je telefoon</legend>
+                <label><input type="radio" name="TELEFOON" value="1" required> Android</label>
+                <label><input type="radio" name="TELEFOON" value="2"> iPhone</label>
+              </fieldset>
+              <p class="iphone-uitleg">De iPhone-app komt later. Je krijgt een mail zodra hij er is.</p>
+              <input class="nep" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="locale" value="en">
+              <input type="hidden" name="html_type" value="simple">
+              <button class="knop breed" type="submit">Zet me op de wachtlijst</button>
+              <p class="fout" role="alert" hidden>Het lukte niet. Probeer het nog een keer, of mail <a href="mailto:hoi@duimrust.nl">hoi@duimrust.nl</a>.</p>
+              <p class="betalen">Je krijgt een mail als er nieuwe pucks zijn, tot je je afmeldt. Zie de <a href="privacy.html">privacyverklaring</a>.</p>
+            </form>
+            <div class="gelukt" role="status" tabindex="-1" hidden>
+              <h3>Je staat op de lijst</h3>
+              <p>Ik mail je zodra je kunt bestellen.</p>
+            </div>
+            
           </div>
         </div>
       </div>
@@ -322,6 +341,6 @@
   <p class="voet-noot"><span>Geen cookies. Geen trackers.</span><span>De code komt uiterlijk bij de eerste drop online.</span></p>
 </footer>
 
-<script src="site.js?v=53edd324"></script>
+<script src="site.js?v=c2f4121a"></script>
 </body>
 </html>

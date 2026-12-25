@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Een hand met de grijze puck met oranje ring. Erboven staat: Wil je scrollen? Loop eerst naar je puck.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=b8a64e47">
+<link rel="stylesheet" href="style.css?v=ab43b437">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <link rel="canonical" href="https://duimrust.nl/apps-blokkeren-android.html">
 </head>
@@ -34,7 +34,7 @@
       <a href="open.html">Open boek</a>
       <a href="index.html#vragen">Vragen</a>
     </nav>
-    <a class="knop klein" href="https://tally.so/r/7Xd876">Wachtlijst</a>
+    <a class="knop klein" href="#wachtlijst">Wachtlijst</a>
   </div>
 </header>
 
@@ -88,7 +88,26 @@
       <li><strong>Het is voor je kind:</strong> kijk naar Google Family Link. Duimrust is geen ouderlijk toezicht.</li>
     </ul>
 
-    <p style="margin-top:2.4em"><a class="knop" href="https://tally.so/r/7Xd876">Zet me op de wachtlijst</a></p>
+    <div class="lijst-vak"><form class="lijst-formulier" id="wachtlijst" method="post" action="https://12891421.sibforms.com/serve/MUIFAEv7ZGumeyM70cdy-m08PvPqEtEklOZLWIWiyRm8qD8OaRSo9NdaW52ZWWZQL3lC5QopSLZzhkLAt-ngYWXQp3QZ0PDd5bEZAYZ-NXIp_wRtgQ78U7pHvpdIlOXiNPK1zb_8djRz3HB8CoqHnl6u56-6W-lnTyYse1cpcIf9hVITzkOeBKhOHvbLO6ZuQprn0zi7UEJpEoEdCg==">
+              <label for="mail">Je e-mailadres</label>
+              <input id="mail" name="EMAIL" type="email" autocomplete="email" inputmode="email" maxlength="200" pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" title="Bijvoorbeeld naam@voorbeeld.nl" required>
+              <fieldset>
+                <legend>Je telefoon</legend>
+                <label><input type="radio" name="TELEFOON" value="1" required> Android</label>
+                <label><input type="radio" name="TELEFOON" value="2"> iPhone</label>
+              </fieldset>
+              <p class="iphone-uitleg">De iPhone-app komt later. Je krijgt een mail zodra hij er is.</p>
+              <input class="nep" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="locale" value="en">
+              <input type="hidden" name="html_type" value="simple">
+              <button class="knop breed" type="submit">Zet me op de wachtlijst</button>
+              <p class="fout" role="alert" hidden>Het lukte niet. Probeer het nog een keer, of mail <a href="mailto:hoi@duimrust.nl">hoi@duimrust.nl</a>.</p>
+              <p class="betalen">Je krijgt een mail als er nieuwe pucks zijn, tot je je afmeldt. Zie de <a href="privacy.html">privacyverklaring</a>.</p>
+            </form>
+            <div class="gelukt" role="status" tabindex="-1" hidden>
+              <h3>Je staat op de lijst</h3>
+              <p>Ik mail je zodra je kunt bestellen.</p>
+            </div></div>
 
     <a class="terug" href="index.html">Terug naar de homepagina</a>
   </div>
@@ -128,6 +147,6 @@
   </div>
   <p class="voet-noot"><span>Geen cookies. Geen trackers.</span><span>De code komt uiterlijk bij de eerste drop online.</span></p>
 </footer>
-<script src="site.js?v=53edd324"></script>
+<script src="site.js?v=c2f4121a"></script>
 </body>
 </html>

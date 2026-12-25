@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A hand holding the grey puck with an orange ring. Above it: Want to scroll? Walk to your puck first.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=b8a64e47">
+<link rel="stylesheet" href="style.css?v=ab43b437">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <link rel="alternate" hreflang="nl" href="https://duimrust.nl/">
 <link rel="alternate" hreflang="en" href="https://duimrust.nl/en.html">
@@ -36,7 +36,7 @@
       <a href="#price">Price</a>
       <a href="index.html" lang="nl" hreflang="nl">Nederlands</a>
     </nav>
-    <a class="knop klein" href="https://tally.so/r/7Xd876">Waitlist</a>
+    <a class="knop klein" href="#wachtlijst">Waitlist</a>
   </div>
 </header>
 
@@ -73,8 +73,27 @@
     <h2 id="own-tag">Can you use your own NFC tag?</h2>
     <p>Yes. The app also works with NTAG213, 215 and 216 tags.</p>
 
-    <p style="margin-top:2.4em"><a class="knop" href="https://tally.so/r/7Xd876">Join the waitlist</a></p>
-    <p class="klein">The form and the rest of this site are in Dutch.</p>
+    <div class="lijst-vak"><form class="lijst-formulier" id="wachtlijst" method="post" action="https://12891421.sibforms.com/serve/MUIFAEv7ZGumeyM70cdy-m08PvPqEtEklOZLWIWiyRm8qD8OaRSo9NdaW52ZWWZQL3lC5QopSLZzhkLAt-ngYWXQp3QZ0PDd5bEZAYZ-NXIp_wRtgQ78U7pHvpdIlOXiNPK1zb_8djRz3HB8CoqHnl6u56-6W-lnTyYse1cpcIf9hVITzkOeBKhOHvbLO6ZuQprn0zi7UEJpEoEdCg==">
+              <label for="mail">Your email address</label>
+              <input id="mail" name="EMAIL" type="email" autocomplete="email" inputmode="email" maxlength="200" pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" title="For example name@example.com" required>
+              <fieldset>
+                <legend>Your phone</legend>
+                <label><input type="radio" name="TELEFOON" value="1" required> Android</label>
+                <label><input type="radio" name="TELEFOON" value="2"> iPhone</label>
+              </fieldset>
+              <p class="iphone-uitleg">The iPhone app comes later. You will get an email when it is ready.</p>
+              <input class="nep" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="locale" value="en">
+              <input type="hidden" name="html_type" value="simple">
+              <button class="knop breed" type="submit">Join the waitlist</button>
+              <p class="fout" role="alert" hidden>That did not work. Try again, or email <a href="mailto:hoi@duimrust.nl">hoi@duimrust.nl</a>.</p>
+              <p class="betalen">You get an email (in Dutch) when there are new pucks, until you unsubscribe. See the <a href="privacy.html">privacy statement</a> (in Dutch).</p>
+            </form>
+            <div class="gelukt" role="status" tabindex="-1" hidden>
+              <h3>You are on the list</h3>
+              <p>I will email you when you can order.</p>
+            </div></div>
+    <p class="klein">The rest of this site is in Dutch.</p>
 
     <a class="terug" href="index.html" lang="nl" hreflang="nl">Naar de Nederlandse homepagina</a>
   </div>
@@ -114,6 +133,6 @@
   </div>
   <p class="voet-noot"><span>No cookies. No trackers.</span><span>The code will be public by the first drop.</span></p>
 </footer>
-<script src="site.js?v=53edd324"></script>
+<script src="site.js?v=c2f4121a"></script>
 </body>
 </html>
