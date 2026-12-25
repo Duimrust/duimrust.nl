@@ -245,18 +245,19 @@
   });
 })();
 
-// Wachtlijst: het formulier van Tally opent in een venster op deze pagina. Tally laadt pas na de tik.
+// Wachtlijst: het formulier van Tally opent in een venster op deze pagina. Tally laadt pas als je een wachtlijstknop aanraakt of aanwijst.
 (function () {
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   var en = document.documentElement.lang === 'en', venster, kader;
-  function open(link) {
+  function maak(link) {
     if (!venster) {
       venster = document.createElement('dialog');
       venster.className = 'formulier';
       venster.setAttribute('aria-label', en ? 'Waitlist' : 'Wachtlijst');
       venster.innerHTML = '<div class="formulier-kop"><p>' + (en ? 'Waitlist' : 'Wachtlijst') + '</p><button type="button">' + (en ? 'Close' : 'Sluiten') + '</button></div>' +
         '<div class="formulier-vak"><p class="formulier-laadt">' + (en ? 'Loading the form.' : 'Het formulier laadt.') + ' <a target="_blank" rel="noopener">' +
-        (en ? 'Not working? Open it here' : 'Lukt het niet? Open het hier') + '</a></p></div>';
+        (en ? 'Not working? Open it here' : 'Lukt het niet? Open het hier') + '</a></p>' +
+        '<div class="formulier-vorm" aria-hidden="true"><i></i><b></b><i></i><b></b><b></b><em></em></div></div>';
       venster.querySelector('a').href = link.href;
       venster.querySelector('button').addEventListener('click', function () { venster.close(); });
       venster.addEventListener('click', function (e) { if (e.target === venster) venster.close(); }); // tik naast het venster
@@ -266,16 +267,20 @@
       venster.querySelector('.formulier-vak').appendChild(kader);
       document.body.appendChild(venster);
     }
-    venster.showModal();
   }
+  function knop(e) { return e.target.closest && e.target.closest('a[href^="https://tally.so/r/"]'); }
+  // Alvast beginnen met laden: bij het aanraken op een telefoon, bij het aanwijzen met een muis
+  document.addEventListener('pointerdown', function (e) { var a = knop(e); if (a && !a.closest('dialog')) maak(a); });
+  document.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var a = knop(e); if (a && !a.closest('dialog')) maak(a); });
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://tally.so' || !kader || e.source !== kader.contentWindow) return;
     if (String(e.data).indexOf('Tally.FormLoaded') > -1) venster.classList.add('geladen');
   });
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="https://tally.so/r/"]');
+    var a = knop(e);
     if (!a || a.closest('dialog') || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    open(a);
+    maak(a);
+    venster.showModal();
   });
 })();

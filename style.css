@@ -664,7 +664,18 @@ summary::after { border-color: var(--stil); }
 .formulier iframe { position: absolute; inset: 0 14px; width: calc(100% - 28px); height: 100%; border: 0; }
 .formulier-laadt { position: relative; margin: 0; padding: 24px 20px; color: #47506A; }
 .formulier-laadt a { position: relative; z-index: 1; }
-.formulier.geladen .formulier-laadt { visibility: hidden; }
+.formulier-laadt a { animation: formulier-hulp 5s step-end backwards; } /* de uitweg komt pas in beeld als het echt lang duurt */
+@keyframes formulier-hulp { from { visibility: hidden; } to { visibility: visible; } }
+.formulier-vorm { padding: 8px 20px; }
+.formulier-vorm > * { display: block; border-radius: 10px; background: #EDEFF3; }
+.formulier-vorm i { width: 45%; height: 18px; margin: 28px 0 12px; }
+.formulier-vorm b { width: 130px; height: 46px; margin-top: 12px; }
+.formulier-vorm i:first-child + b { width: 100%; }
+.formulier-vorm em { width: 200px; height: 50px; margin-top: 32px; background: #F6D9CB; }
+.formulier iframe { opacity: 0; }
+.formulier.geladen iframe { opacity: 1; }
+.formulier.geladen :is(.formulier-laadt, .formulier-vorm) { visibility: hidden; }
+.formulier.geladen .formulier-laadt a { animation: none; visibility: hidden; }
 html:has(.formulier[open]) { overflow: hidden; }
 @media (min-width: 700px) {
   .formulier { width: 520px; height: min(780px, calc(100dvh - 48px)); margin: auto; border-radius: var(--r); overflow: hidden; }
