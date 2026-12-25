@@ -768,9 +768,11 @@ html[data-m] { --bg: #EDEFF3; }
 .herkenbaar .foto img { border-radius: 0; }
 .herkenbaar .foto figcaption { padding-left: 0; }
 @media (max-width: 599px) {
-  .herkenbaar .foto { margin-left: calc(var(--rand) * -1 - var(--in)); }
-  .herkenbaar .foto .lijst { border-radius: 0; }
-  .herkenbaar .foto figcaption { padding-left: calc(var(--rand) + var(--in)); }
+  /* Telefoon: naast de stippellijn, even breed als de tekst en rondom rond (Ezra, 25 december 2026) */
+  .route.herkenbaar .foto { margin: 24px 0 20px; }
+  .herkenbaar .foto .lijst { border-radius: var(--r); }
+  .herkenbaar .foto img { aspect-ratio: 1; }
+  .route.herkenbaar .foto figcaption { padding-left: 0; }
 }
 @media (min-width: 900px) {
   .herkenbaar .foto { margin-right: var(--naar-rand); }
