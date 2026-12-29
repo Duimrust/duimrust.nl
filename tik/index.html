@@ -5,53 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Je hebt op een Duimrust-puck getikt</title>
 <meta name="description" content="Met een Duimrust-puck neem je even pauze van de apps die je blokkeert. Daarvoor heb je de gratis app nodig.">
-<meta name="theme-color" content="#EDEFF3">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEFF3">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Duimrust">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://duimrust.nl/tik">
 <meta property="og:title" content="Duimrust, een puck die je apps dichthoudt">
+<meta property="og:description" content="Met een Duimrust-puck neem je even pauze van de apps die je blokkeert. Daarvoor heb je de gratis app nodig.">
 <meta property="og:image" content="https://duimrust.nl/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Een hand met de grijze puck met oranje ring. Erboven staat: Wil je scrollen? Loop eerst naar je puck.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=ab43b437">
+<link rel="preload" href="/fonts/barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=7a55735d">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
+<a class="overslaan" href="#inhoud">Naar de inhoud</a>
 <header class="kop">
   <div class="kop-binnen">
-    <a class="logo" href="../index.html" aria-label="Duimrust, naar de homepagina">duimrust</a>
+    <a class="logo" href="/" aria-label="Duimrust, naar de homepagina">duimrust</a>
   </div>
 </header>
-
 <main id="inhoud">
   <section class="pagina-kop">
     <div class="binnen">
-      <p class="meter"><b>Hoi!</b></p>
       <h1>Je hebt op een Duimrust-puck getikt.</h1>
       <p class="lead">Duimrust is een gratis app die social media en andere apps blokkeert. Met deze puck neem je even pauze. Daarvoor heb je de app nodig.</p>
     </div>
   </section>
-
   <div class="tekst">
     <div class="tik-kaart js-android">
-      <h2 style="margin-top:0">Android</h2>
-      <p class="js-play-tekst">De app is er nog niet. Ik verwacht hem eind april 2027. Zet je op de wachtlijst, dan hoor je het als eerste.</p>
-      <a class="knop js-play-knop" href="/#wachtlijst">Zet me op de wachtlijst</a>
+      <h2>Android</h2>
+      <p>De app is er nog niet. Ik verwacht hem eind april 2027. Zet je op de wachtlijst, dan hoor je het als eerste.</p>
+      <a class="knop" href="/#wachtlijst">Zet me op de wachtlijst</a>
     </div>
-
     <div class="tik-kaart js-iphone">
-      <h2 style="margin-top:0">iPhone</h2>
-      <p>De iPhone-versie komt later. Zet je op de lijst, dan krijg je één mail zodra hij er is.</p>
+      <h2>iPhone</h2>
+      <p>De iPhone-app komt later. Kies op de wachtlijst voor iPhone, dan krijg je een mail zodra hij er is.</p>
       <a class="knop omlijnd" href="/#wachtlijst">Naar de wachtlijst</a>
     </div>
-
-    <a class="terug" href="../index.html">Wat is Duimrust?</a>
+    <a class="terug" href="/">Wat is Duimrust?</a>
   </div>
 </main>
-
 <footer class="voet">
   <div class="voet-binnen">
     <div class="voet-merk">
@@ -61,18 +62,18 @@
     <div>
       <h2>Duimrust</h2>
       <ul>
-        <li><a href="../index.html#hoe">Hoe het werkt</a></li>
-        <li><a href="../open.html">Open boek</a></li>
-        <li><a href="../index.html#vragen">Vragen</a></li>
-        <li><a href="../app-blokkeerpuck.html">Wat is een app-blokkeerpuck?</a></li>
-        <li><a href="../apps-blokkeren-android.html">Apps blokkeren op Android</a></li>
-        <li><a href="../en.html" lang="en" hreflang="en">English</a></li>
+        <li><a href="/#hoe">Hoe het werkt</a></li>
+        <li><a href="/open.html">Open boek</a></li>
+        <li><a href="/#vragen">Vragen</a></li>
+        <li><a href="/app-blokkeerpuck.html">Wat is een app-blokkeerpuck?</a></li>
+        <li><a href="/apps-blokkeren-android.html">Apps blokkeren op Android</a></li>
+        <li><a href="/en.html" lang="en" hreflang="en">English</a></li>
       </ul>
     </div>
     <div>
       <h2>Regels</h2>
       <ul>
-        <li><a href="../privacy.html">Privacy</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
       </ul>
     </div>
     <div>
@@ -86,29 +87,6 @@
   </div>
   <p class="voet-noot"><span>Geen cookies. Geen trackers.</span><span>De code komt uiterlijk bij de eerste drop online.</span></p>
 </footer>
-
-<script>
-  const PLAY_STORE_LIVE = false;
-  const PLAY_STORE = 'https://play.google.com/store/apps/details?id=nl.duimrust.app';
-
-  if (PLAY_STORE_LIVE) {
-    document.querySelector('.js-play-tekst').textContent = 'Download de app. Daarna koppel je je puck in een paar stappen.';
-    const knop = document.querySelector('.js-play-knop');
-    knop.textContent = 'Naar de Play Store';
-    knop.href = PLAY_STORE;
-  }
-
-  // Laat alleen zien wat bij jouw telefoon past. Onbekend? Dan blijven beide staan.
-  const ua = navigator.userAgent;
-  const isAndroid = /Android/i.test(ua);
-  const isIphone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  if (isAndroid) document.querySelector('.js-iphone').hidden = true;
-  if (isIphone) document.querySelector('.js-android').hidden = true;
-  // Beide in beeld? Dan is een wachtlijstknop genoeg: het is dezelfde lijst.
-  if (!isAndroid && !isIphone && !PLAY_STORE_LIVE) {
-    document.querySelector('.js-iphone .knop').hidden = true;
-    document.querySelector('.js-iphone p').textContent = 'De iPhone-versie komt later. Kies op de wachtlijst voor iPhone, dan krijg je één mail zodra hij er is.';
-  }
-</script>
+<script src="/site.js?v=593afab7"></script>
 </body>
 </html>
